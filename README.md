@@ -1,2 +1,0 @@
-# ampersandbot
-Prywatne repozytorium bota
