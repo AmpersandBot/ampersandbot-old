@@ -1,0 +1,27 @@
+{
+  "name": "ampersandbot-beta",
+  "description": "Bot.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "discord.js": "^12.1.1",
+    "quick.db": "^7.1.1",
+    "fs": "^0.0.2",
+    "klaw": "^3.0.0"
+  },
+  "engines": {
+    "node": "12.x"
+  },
+  "repository": {
+    "url": "https://glitch.com/edit/#!ampersand-beta"
+  },
+  "license": "MIT",
+  "keywords": [
+    "node",
+    "glitch",
+    "express"
+  ]
+}
