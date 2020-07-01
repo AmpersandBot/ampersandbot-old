@@ -1,0 +1,26 @@
+let Discord = require("discord.js");
+
+exports.run = (client, message, args) => {
+  if (!args[0] || !args[1]) {
+    let emb = new Discord.RichEmbed()
+    .setTitle("Błąd")
+    .setDescription("Musisz podać dwie liczby!")
+    .setColor("RED")
+    .setFooter(`Użyto przez ${message.author.tag}`)
+    return message.channel.send(emb);
+  } else if (args.length >= 2) {
+    let emb = new Discord.RichEmbed()
+    .setColor("RED")
+    .setTitle("Błąd")
+    .setDescription("Komenda reszta przyjmuje tylko dwa argumenty!")
+    .setFooter(`Użyto przez ${message.author.tag}`)
+    return message.channel.send(emb);
+  } else {
+    let emb = new Discord.RichEmbed()
+    .setFooter(`Użyto przez ${message.author.tag}`)
+    .setDescription(`Reszta z dzielenia \`${args[0]}\` przez \`${args[1]}\` to \`${args[0] % args[1]}\`.`)
+    .setTitle("Reszta")
+    .setColor("GREEN")
+    message.channel.send(emb);
+  }
+}

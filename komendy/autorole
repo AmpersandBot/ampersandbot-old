@@ -1,0 +1,63 @@
+const Discord = require("discord.js");
+const db = require("quick.db");
+
+exports.run = async (client, message, args) => {
+  if (!message.member.hasPermission("MANAGE_GUILD")) {
+    let embed = new Discord.RichEmbed()
+      .setTitle(":no_entry: Brak dostępu!")
+      .setDescription(
+        "Wymagane permisje do wywołania komendy: Zarządzanie serwerem"
+      )
+      .setColor("#ff0000");
+    return message.channel.send(embed);
+  }
+
+  if (!args[0]) {
+    let embed = new Discord.RichEmbed()
+      .setTitle("Poprawne użycie komendy")
+      .setDescription(
+        "Przykłady: \n`a?autorole enable/disable`\n`a?autorole setrole <ID roli>`"
+      )
+      .setColor("#0000ff");
+    return message.channel.send(embed);
+  }
+
+  if (args[0] == "enable") {
+    db.set(`${message.guild.id}.isAutorole`, "enabled");
+    let embed = new Discord.RichEmbed()
+      .setTitle(":white_check_mark: Pomyślnie włączono autorolę")
+      .setDescription(
+        "Autorola została pomyślnie włączona i będzie nadawać rolę skonfigurowaną przez administratora po dołączeniu nowego użytkownika."
+      )
+      .setColor("#00ff00");
+    return message.channel.send(embed);
+  }
+  if (args[0] == "disable") {
+    db.set(`${message.guild.id}.isAutorole`, "disabled");
+    let embed = new Discord.RichEmbed()
+      .setTitle(":white_check_mark: Pomyślnie wyłączono autorolę")
+      .setDescription(
+        "Od teraz bot nie będzie nadawał roli wyznaczonej przez administratora po dołączeniu użytkownika."
+      )
+      .setColor("#00ff00");
+    return message.channel.send(embed);
+  }
+  if (args[0] == "setrole") {
+    db.set(`${message.guild.id}.roleGiven`, args[1]);
+    let embed = new Discord.RichEmbed()
+      .setTitle(":white_check_mark: Pomyślnie ustawiono autorolę")
+      .setDescription(
+        `Bot będzie nadawać rolę (gdy autorola została włączona komendą **a?autorole enable**) po dołączeniu nowego użytkownika.`
+      )
+      .addField("Rola nadawana przez bota", `<@&${args[1]}>`)
+      .setColor("#00ff00");
+    return message.channel.send(embed);
+  }
+  if (args[0] == "get") {
+    let emb = new Discord.RichEmbed()
+    .setTitle("Autorola")
+    .setDescription(`${db.fetch(`${message.guild.id}.isAutorole`) === "disabled" ? "Autorola jest obecnie `wyłączona`" : "Autorola jest `włączona`"}\n${db.fetch(`${message.guild.id}.isAutorole`) !== "disabled" && db.fetch(`${message.guild.id}.roleGiven`) ? `Autorola to <@&${db.fetch(`${message.guild.id}.roleGiven`)}>` : null}`)
+    .setColor("RANDOM")
+    return message.channel.send(emb);
+  }
+};

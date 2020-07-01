@@ -1,0 +1,72 @@
+const Discord = require("discord.js");
+const db = require("quick.db"); // do konfiguracji
+
+exports.run = async (client, message, args) => {
+  if (!message.member.hasPermission == "MANAGE_CHANNELS") {
+    let embed = new Discord.RichEmbed()
+      .setTitle("Brak permisji!")
+      .setDescription(
+        "Nie posiadasz wymaganej permisji do uruchomienia komendy (Zarządzanie kanałami)."
+      )
+      .setColor("RED");
+    return message.channel.send(embed);
+  }
+    let option = args.join(" ");
+    if (option === "create") {
+      if (
+        db.has(`${message.guild.id}.mutedRole`) &&
+        message.guild.roles.find(
+          x => x.name === `${message.guild.id}.mutedRole`
+        )
+      ) {
+        let embed = new Discord.RichEmbed()
+          .setTitle("Wystąpił błąd")
+          .setDescription(
+            "Rola dla wyciszonych użytkowników została już ustawiona."
+          )
+          .setColor("RED");
+        return message.channel.send(embed);
+      } else {
+        if (!message.guild.me.hasPermission("MANAGE_CHANNELS")) {
+          let embed = new Discord.RichEmbed()
+            .setTitle("Wystąpił błąd")
+            .setDescription(
+              "Bot nie ma uprawnień do zarządzania kanałami. Sprawdź, czy bot posiada takie uprawnienie."
+            )
+            .setColor("RED");
+          return message.channel.send(embed);
+        } else {
+          await message.guild.createRole({name: "Wyciszony"}).then(async role => {
+            await message.guild.channels.forEach(async ch => {
+              setTimeout(async () => {
+                await ch.overwritePermissions([{
+                      id: role,
+                      deny: ["SEND_MESSAGES"]
+                    }], "Utworzenie roli dla wyciszonych użytkowników");
+              }, 3000);
+            });
+          });
+          await db.set(`${message.guild.id}.mutedRole`, "Wyciszony");
+          let embed = new Discord.RichEmbed()
+            .setTitle(
+              "Rola dla wyciszonych użytkowników została skonfigurowana"
+            )
+            .setDescription(
+              "Pomyślnie skonfigurowano rolę dla wyciszonych. Możesz teraz użyć komendy `a?mute <osoba>`."
+            )
+            .setColor("#00ff00");
+          return await message.channel.send(embed);
+        }
+      }  
+    } 
+  if (option === "set") {
+      let role = message.mentions.roles.first();
+      message.channel.send(role.name)
+    } else {
+      let embed = new Discord.RichEmbed()
+      .setTitle('Wystąpił błąd')
+      .setDescription("Nie wybrano opcji. Wybierz jedną z poniższych: \n`a?mutedrole create`, aby automatycznie utworzyć i skonfigurować rolę, lub `a?mutedrole set <nazwa-roli>`, aby ustawić rolę dla wyciszonych użytkowników.")
+      .setColor("RED")
+      return message.channel.send(embed);
+    }
+};
