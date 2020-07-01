@@ -1,6 +1,5 @@
 const Discord = require("discord.js");
 const db = require("quick.db");
-const ytdl = require("ytdl-core");
 
 exports.run = async (client, message) => {
   let prefix = db.fetch(`${message.guild.id}.prefix`);
@@ -20,6 +19,9 @@ exports.run = async (client, message) => {
     let messageArray = message.content.split(" ");
     let cmd = messageArray[0];
     let args = messageArray.slice(1);
+
+    if (message.content.includes("<@645314415578841101>")
+      return message.channel.send(`Widzę, że ktoś mnie potrzebował! Mój prefix na tym serwerze to \`${prefix}\`.`)
 
     let commandfile = client.commands.get(cmd.slice(prefix.length));
     if (!commandfile) return;
