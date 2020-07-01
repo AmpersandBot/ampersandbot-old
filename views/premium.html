@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmpersandBot</title>
+    <meta
+      property="og:title"
+      content="AmpersandBot - wielofunkcyjny bot Discord"
+    />
+    <meta
+      property="og:description"
+      content="Moderacja, komendy 4fun, narzędzia, wiele więcej. Wszystko to w jednym bocie Discord."
+    />
+    <meta
+      property="og:image"
+      content="https://cdn.discordapp.com/avatars/645314415578841101/951dcad8949825c3f30ea242f29b706e.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.patryqhyper.pl/vdp/mdb/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.patryqhyper.pl/vdp/mdb/css/mdb.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://kit.fontawesome.com/604acb9c5e.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://kit-free.fontawesome.com/releases/latest/css/free.min.css"
+      media="all"
+    />
+    <link
+      rel="stylesheet"
+      href="https://kit-free.fontawesome.com/releases/latest/css/free-v4-font-face.min.css"
+      media="all"
+    />
+    <link
+      rel="stylesheet"
+      href="https://kit-free.fontawesome.com/releases/latest/css/free-v4-shims.min.css"
+      media="all"
+    />
+    <style type="text/css">
+      /* Chart.js */
+      @-webkit-keyframes chartjs-render-animation {
+        from {
+          opacity: 0.99;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes chartjs-render-animation {
+        from {
+          opacity: 0.99;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .chartjs-render-monitor {
+        -webkit-animation: chartjs-render-animation 0.001s;
+        animation: chartjs-render-animation 0.001s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" style="opacity: 0; display: none;">
+      <div class="spinner spinner-center">
+        <div
+          class="spinner-border"
+          style="width:3rem;height:3rem;color:white;margin-top: -150px;"
+          role="status"
+        >
+          <span class="sr-only">Ładowanie...</span>
+        </div>
+      </div>
+    </div>
+    <div style="opacity: 1;" class="website">
+      <header>
+        <nav
+          class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
+          style="background-color: #212121;"
+        >
+          <a class="navbar-brand" href="."><strong>AmpersandBot</strong></a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+              <li class="nav-item">
+                <a class="nav-link waves-effect waves-light" href="."
+                  >Strona główna <span class="sr-only">(current)</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link waves-effect waves-light" href="functions"
+                  >Aktualizacje</a
+                >
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link waves-effect waves-light" href="premium"
+                  >Premium</a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+      <div class="container" style="margin-top:100px; color: white;">
+        <h3>
+          <center>Zakup AmpersandBot Premium!</center>
+        </h3>
+        <p>
+          <center>Co otrzymasz w zamian za zakup?</center>
+        </p>
+        <div class="row" style="justify-content: center;">
+          <div class="card">
+            <img
+              src="https://cdn.glitch.com/6ab223c3-edfd-4805-9d9a-9908dc3f051b%2Fc291401b-77ec-4170-b1e4-05e6ee0d1970.image.png?v=1592680519935"
+              class="img-responsive card-img"
+            />
+            <p class="card-title">Możliwość dodania AmpersandBot Premium</p>
+            <div class="hr" style="margin-top:-5px;margin-bottom:5px;"></div>
+            <div class="bottom-info">
+              <span
+                >Komendy z wersji darmowej bota oraz komendy tylko w wersji
+                premium!</span
+              >
+            </div>
+          </div>
+          <div class="card">
+            <img
+              src="https://cdn.glitch.com/6ab223c3-edfd-4805-9d9a-9908dc3f051b%2Fc694fdf3-c829-4003-a0f9-8d97e35c830e.image.png?v=1592680586623"
+              class="img-responsive card-img"
+            />
+            <p class="card-title">Wesprzyj twórców bota</p>
+            <div class="hr" style="margin-top:-5px;margin-bottom:5px;"></div>
+            <div class="bottom-info">
+              <span
+                >Pomagasz również deweloperom rozwijać bota i docierać do
+                kolejnych serwerów.</span
+              >
+            </div>
+          </div>
+          <br />
+          <center>
+            <h4>
+              Zakup AmpersandBot Premium
+            </h4>
+            <p>Cena za miesiąc to zaledwie <b>5.99 PLN.</b></p>
+            <div
+              class="card"
+              style="width: auto; height: auto; justify-content: center;"
+            >
+              <div class="row" style="justify-content: center; margin: auto;">
+                <span style="justify-content: center;">
+                  <button type="button" class="btn btn-success">
+                    <p style="margin: 10px;">Kup za pomocą PayPala</p>
+                  </button>
+                </span>
+                <span style="justify-content: center;"><button
+                      type="button"
+                      class="btn btn-light"
+                      data-toggle="modal"
+                      data-target="#basicExampleModal"
+                    >
+                      <p style="margin: 10px;">
+                      Kup za pomocą Tipply
+                    </p>
+                    </button>
+
+                    <!-- Modal -->
+                    <div
+                      class="modal fade"
+                      id="basicExampleModal"
+                      tabindex="-1"
+                      role="dialog"
+                      aria-labelledby="exampleModalLabel"
+                      aria-hidden="true"
+                    >
+                      <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">
+                              Ważna informacja
+                            </h5>
+                            <button
+                              type="button"
+                              class="close"
+                              data-dismiss="modal"
+                              aria-label="Close"
+                            >
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                          </div>
+                          <div class="modal-body">
+                            ...
+                          </div>
+                          <div class="modal-footer">
+                            <button
+                              type="button"
+                              class="btn btn-secondary"
+                              data-dismiss="modal"
+                            >
+                              <p style="margin: 10px;">
+                                Zamknij okno
+                              </p>
+                            </button>
+                            <button type="button" class="btn btn-primary">
+                              Save changes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    </span>
+              </div>
+            </div>
+          </center>
+        </div>
+      </div>
+    </div>
+    <!-- JS -->
+    <script src="https://cdn.patryqhyper.pl/vdp/mdb/js/jquery.min.js"></script>
+    <script src="https://cdn.patryqhyper.pl/vdp/mdb/js/bootstrap.min.js"></script>
+    <script src="https://cdn.patryqhyper.pl/vdp/mdb/js/mdb.min.js"></script>
+    <script src="script.js"></script>
+
+    <div class="hiddendiv common"></div>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+const Discord = require("discord.js");
+const config = require("../config.json")
+const RAMusage = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);
+const percentMemory = (RAMusage / 512);
+
+exports.run = async(client, message, args) => {
+    // do uptime
+    let msUptime = client.uptime;
+    let sekundy = Math.floor(msUptime / 1000);
+    let minuty = Math.floor(sekundy / 60);
+    let godziny = Math.floor(sekundy / 3600);
+    const aa = godziny*60
+    const min = minuty - aa
+    const bb = minuty*60
+    const sek = sekundy - bb
+
+    // do wysłania
+    let stats = new Discord.RichEmbed()
+      .setTitle("Statystyki bota")
+      .addField("Wersja AmpersandBota", `${config.wersja}`, true)
+      .addField("Wersja discord.js", `${Discord.version}`, true)
+      .addField("Uptime bota", (`${godziny}h ${min}m ${sek}s`), true)
+      .addField("Użycie RAMu", `${RAMusage} MB / 512 MB (${(percentMemory * 100).toFixed(2)}% użycia)`, true)
+      .addField("Ping", `${Math.floor(client.ping)} milisekund`, true)
+      .addField("Liczba kanałów", client.channels.size, true)
+      .addField("Liczba unikatowych użytkowników", client.users.size, true)
+      .addField("Liczba serwerów na których jest bot", client.guilds.size, true)
+      .setFooter("Chciałbyś dodać bota na serwer? Wpisz a?invite!")
+      .setTimestamp();
+    message.channel.send(stats);
+}
