@@ -14,9 +14,7 @@
     "request": "^2.88.2",
     "quick.db": "^7.1.1",
     "express": "^4.17.1",
-    "morsify": "^2.3.1",
-    "ffmpeg": "^0.0.4",
-    "ytdl-core": "^3.1.1"
+    "morsify": "^2.3.1"
   },
   "engines": {
     "node": "12.x"
