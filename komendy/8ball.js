@@ -21,7 +21,8 @@ exports.run = async (client, message, args) => {
     "Lepiej Tobie tego teraz nie mówić.",
     "Zapytaj się Władimira Putina.",
     "Jeszcze jak!",
-    "A można, jak najbardziej."
+    "A można, jak najbardziej.",
+    "Na to pytanie nie jestem w stanie udzielić odpowiedzi."
   ];
 
   // instrukcje if, dalsza konfiguracja
