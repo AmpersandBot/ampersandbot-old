@@ -1,6 +1,5 @@
 const Discord = require("discord.js");
 const db = require("quick.db");
-const channelantiadSet = new Set();
 
 exports.run = async (client, message) => {
   if (!db.fetch(`${message.guild.id}.exceptionChannels`)) await db.set(`${message.guild.id}.exceptionChannels`, channelantiadSet);
