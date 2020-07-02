@@ -10,9 +10,7 @@ exports.run = async (client, message) => {
   if (message.content.startsWith(prefix)) {
     let globalbanembed = new Discord.RichEmbed()
       .setTitle("Nie możesz wywołać tej komendy!")
-      .setDescription(
-        "Zostałeś globalnie zbanowany z używania AmpersandBota. Skontaktuj się z deweloperami, gdybyś chciał się odwołać."
-      )
+      .setDescription("Zostałeś globalnie zbanowany z używania AmpersandBota. Skontaktuj się z deweloperami, gdybyś chciał się odwołać.")
       .setFooter("Chcesz się odwołać? Napisz do dewelopera bota.")
       .setColor("RED");
     if (message.author.id == `236840553474555904`)
@@ -29,9 +27,8 @@ exports.run = async (client, message) => {
 
   // filtr zaproszeń na serwery Discord
   if (message.content.includes("https://discord.gg/")) {
-    if (!db.get(`${message.guild.id}.antyreklama.isEnabled`) || db.get(`${message.guild.id}.antyreklama.isEnabled`) == "disabled") return;
+    if (!db.fetch(`${message.guild.id}.antyreklama.isEnabled`) || db.fetch(`${message.guild.id}.antyreklama.isEnabled`) == "disabled") return;
     if (message.channel.id == db.get(`${message.guild.id}.exceptionChannels`)) return;
-    if (message.member.hasPermission("ADMINISTRATOR")) return;
     
     message.delete();
     let embed = new Discord.RichEmbed()
