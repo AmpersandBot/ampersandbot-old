@@ -1,7 +1,9 @@
 const Discord = require("discord.js");
 const db = require("quick.db");
+const channelantiadSet = new Set();
 
 exports.run = async (client, message) => {
+  if (!db.fetch(`${message.guild.id}.exceptionChannels`)) await db.set(`${message.guild.id}.exceptionChannels`, channelantiadSet);
   let prefix = db.fetch(`${message.guild.id}.prefix`);
   if (message.author.bot) return;
 
@@ -27,20 +29,13 @@ exports.run = async (client, message) => {
 
   // filtr zaproszeń na serwery Discord
   if (message.content.includes("https://discord.gg/")) {
-    if (
-      !db.fetch(`${message.guild.id}.antyreklama.isEnabled`) ||
-      db.fetch(`${message.guild.id}.antyreklama.isEnabled`) == "disabled"
-    )
-      return;
-    if (message.channel.id == db.get(`${message.guild.id}.exceptionChannels`))
-      return;
+    if (!db.get(`${message.guild.id}.antyreklama.isEnabled`) || db.get(`${message.guild.id}.antyreklama.isEnabled`) == "disabled") return;
+    if (message.channel.id == db.get(`${message.guild.id}.exceptionChannels`)) return;
     if (message.member.hasPermission("ADMINISTRATOR")) return;
     
     message.delete();
     let embed = new Discord.RichEmbed()
-      .setDescription(
-        `<@${message.author.id}>, nie możesz się tutaj reklamować!`
-      )
+      .setDescription(`<@${message.author.id}>, nie możesz się tutaj reklamować!`)
       .setColor("RED");
     return message.channel.send(embed);
   }
