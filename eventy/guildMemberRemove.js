@@ -17,7 +17,7 @@ exports.run = (client, member, channel, message, guild) => {
       .replace("{{mention}}", `<@${member.user.id}>`)
       .replace("{{nick}}", `<@${member.user.username}>`)
       .replace("{{created}}", `${created}`)
-      .replace("{{membercount}}", `${member.guild.memberCount}`);
+      .replace("{{membercount}}", `${member.guild.memberCount}`).catch(err);
       let embed = new Discord.RichEmbed()
         .setColor("#01c49d")
         .setDescription(`${sprmsg}`);
