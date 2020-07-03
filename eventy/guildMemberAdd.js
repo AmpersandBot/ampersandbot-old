@@ -3,6 +3,7 @@ const db = require("quick.db");
 const moment = require("moment");
 
 exports.run = (client, member, channel, message, guild) => {
+  /*
   let spr = db.fetch(member.guild.id + ".weonoff");
   let sprch = db.fetch(member.guild.id + ".wech");
   let sprmsg = db.fetch(member.guild.id + ".wemsg");
@@ -22,4 +23,5 @@ exports.run = (client, member, channel, message, guild) => {
       .setDescription(`${sprmsg}`);
     client.channels.get(sprch).send(embed);
   }
+  */
 };
