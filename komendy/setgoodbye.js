@@ -2,6 +2,12 @@ const Discord = require("discord.js");
 const db = require("quick.db");
 
 exports.run = async (client, message, args) => {
+  let embed = new Discord.RichEmbed()
+  .setTitle(":warning: Komenda wyłączona tymczasowo.")
+  .setDescription("Przepraszamy za usterki spowodowane powitaniami i pożegnaniami. Do czasu naprawienia błędu komendy pozwalające na ustawienie powitań i pożegnań pozostaną wyłączone.")
+  .setColor("RED");
+  message.channel.send(embed);
+  /*
   if (!message.member.hasPermission("MANAGE_GUILD")) {
     let errorEmbed = new Discord.RichEmbed()
       .setTitle(":no_entry: Brak permisji!")
@@ -55,4 +61,5 @@ exports.run = async (client, message, args) => {
       .setColor("#00FF00");
     return message.channel.send(wymsg);
   }
+  */
 };
