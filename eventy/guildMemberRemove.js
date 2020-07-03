@@ -3,6 +3,7 @@ const db = require("quick.db");
 const moment = require("moment");
 
 exports.run = (client, member, channel, message, guild) => {
+  /*
   
   try {
     let spr = db.fetch(member.guild.id + ".wyonoff");
@@ -27,4 +28,5 @@ exports.run = (client, member, channel, message, guild) => {
     console.log(err);
     return;
   }
+  */
 };
