@@ -9,17 +9,20 @@ exports.run = async(client, message, args) => {
     let sekundy = Math.floor(msUptime / 1000);
     let minuty = Math.floor(sekundy / 60);
     let godziny = Math.floor(sekundy / 3600);
+    let dni = Math.floor(sekundy / 86400);
     const aa = godziny*60
     const min = minuty - aa
     const bb = minuty*60
     const sek = sekundy - bb
+    const cc = dni*24
+    const d = dni - cc
 
     // do wysłania
     let stats = new Discord.RichEmbed()
       .setTitle("Statystyki bota")
       .addField("Wersja AmpersandBota", `${config.wersja}`, true)
       .addField("Wersja discord.js", `${Discord.version}`, true)
-      .addField("Uptime bota", (`${godziny}h ${min}m ${sek}s`), true)
+      .addField("Uptime bota", (`${d}d ${godziny}h ${min}m ${sek}s`), true)
       .addField("Użycie RAMu", `${RAMusage} MB / 512 MB (${(percentMemory * 100).toFixed(2)}% użycia)`, true)
       .addField("Ping", `${Math.floor(client.ping)} milisekund`, true)
       .addField("Liczba kanałów", client.channels.size, true)
