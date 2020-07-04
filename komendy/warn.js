@@ -14,7 +14,7 @@ exports.run = async (client, message, args) => {
       .setColor("#ff0000");
     message.channel.send(errorEmbed);
   } else {
-    if (!wUser == `<@${message.author.id}>`) {
+    if (!wUser == message.author.id) {
       db.add(`${wUser}.warns`, 1);
       if (!db.get(`${message.guild.id}.modlogChannel`)) {
       if (reason === ``) {
