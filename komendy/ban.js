@@ -19,6 +19,8 @@ exports.run = async (client, message, args) => {
           member
             .ban(reason)
             .then(() => {
+            let modlogChannel = db.get(`${message.guild.id}.modlogChannel`)
+            if (!modlogChannel) { 
               let banEmbed = new Discord.RichEmbed()
                 .setTitle(":white_check_mark: Pomyślnie zbanowano członka!")
                 .addField("Zbanowana osoba", member, true)
@@ -28,6 +30,18 @@ exports.run = async (client, message, args) => {
                 .setFooter(`AmpersandBot powered by ${config.autor}`)
                 .setTimestamp();
               message.channel.send(banEmbed);
+            } else {
+              let banEmbed = new Discord.RichEmbed()
+                .setTitle(":white_check_mark: Osoba została zbanowana")
+                .addField("Zbanowana osoba", member, true)
+                .addField("Moderator", `<@${message.author.id}>`, true)
+                .addField("Powód", reason, true)
+                .setColor("#00cc00")
+                .setFooter(`AmpersandBot powered by ${config.autor}`)
+                .setTimestamp();
+              client.channels.get(modlogChannel).send(embed);
+              message.channel.send(`${member} został zbanowany pomyślnie. Pełne logi z wykonanej akcji administracyjnej znajdują się na kanale <#${modlogChannel}>.`)
+            }
             })
             .catch(err => {
               let errorEmbed = new Discord.RichEmbed()
