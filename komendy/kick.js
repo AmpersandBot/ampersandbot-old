@@ -19,6 +19,8 @@ exports.run = async (client, message, args) => {
           member
             .kick(reason)
             .then(() => {
+            let modlogChannel = db.get(`${message.guild.id}.modlogChannel`)
+            if (!modlogChannel) { 
               let kickEmbed = new Discord.RichEmbed()
                 .setTitle(":white_check_mark: Pomyślnie wyrzucono członka!")
                 .addField("Wyrzucona osoba", member, true)
@@ -28,6 +30,17 @@ exports.run = async (client, message, args) => {
                 .setFooter(`AmpersandBot powered by ${config.autor}`)
                 .setTimestamp();
               message.channel.send(kickEmbed);
+            } else {
+              let kickEmbed = new Discord.RichEmbed()
+                .setTitle(":white_check_mark: Osoba została wyrzucona")
+                .addField("Wyrzucona osoba", member, true)
+                .addField("Moderator", `<@${message.author.id}>`, true)
+                .addField("Powód", reason)
+                .setColor("#00cc00")
+                .setFooter(`AmpersandBot powered by ${config.autor}`)
+                .setTimestamp();
+              client.channels.get(modlogChannel).send(kickEmbed);
+            }
             })
             .catch(err => {
               let errorEmbed = new Discord.RichEmbed()
