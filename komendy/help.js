@@ -17,7 +17,7 @@ exports.run = async (client, message, args) => {
     let helpCategories = new Discord.RichEmbed()
       .setTitle("Pomoc AmpersandBota")
       .setDescription(
-        "Oto lista kategorii dostępnych komend. Wpisz `a?help <kategoria>`, żeby dowiedzieć się, jakie komendy są obsługiwane.\nAmpersandBot obsługuje **53** komendy.\n\n- Informacyjne (9)\n- Deweloperskie (3)\n- Moderacja (6)\n- Zdjęcia (7)\n- Rozrywka (11)\n- Narzędzia (7)\n- Konfiguracja (6)\n- Ekonomia (4)"
+        "Oto lista kategorii dostępnych komend. Wpisz `a?help <kategoria>`, żeby dowiedzieć się, jakie komendy są obsługiwane.\nAmpersandBot obsługuje **54** komendy.\n\n- Informacyjne (9)\n- Deweloperskie (3)\n- Moderacja (7)\n- Zdjęcia (7)\n- Rozrywka (11)\n- Narzędzia (7)\n- Konfiguracja (6)\n- Ekonomia (4)"
       )
       .setColor("RANDOM");
     return message.channel.send(helpCategories);
@@ -44,7 +44,7 @@ exports.run = async (client, message, args) => {
     let embed = new Discord.RichEmbed()
       .setTitle("Pomoc AmpersandBota")
       .setDescription(
-        "Komendy z kategorii Moderacja:\n- `kick <@zaczepka> [powód]` - wyrzuca oznaczoną osobę, można nadać powód\n- `ban <@zaczepka> [powód]` - to samo co `a?kick`, ale banuje\n - `purge <liczba wiadomości>` - kasuje masowo wiadomości\n - `warn <@zaczepka> [powód]` - ostrzega użytkownika\n- `mute <@zaczepka> [powód]` - wycisz oznaczonego użytkownika (już wkrótce)\n - `mutedrole <create | set> <@wzmianka roli>` - ustaw rolę dla wyciszonych osób (już wkrótce)"
+        "Komendy z kategorii Moderacja:\n- `kick <@zaczepka> [powód]` - wyrzuca oznaczoną osobę, można nadać powód\n- `ban <@zaczepka> [powód]` - to samo co `a?kick`, ale banuje\n - `purge <liczba wiadomości>` - kasuje masowo wiadomości\n - `warn <@zaczepka> [powód]` - ostrzega użytkownika\n- `unwarn <@zaczepka> [powód]` - usuwa ostrzeżenie użytkownikowi\n- `mute <@zaczepka> [powód]` - wycisz oznaczonego użytkownika (już wkrótce)\n - `mutedrole <create | set> <@wzmianka roli>` - ustaw rolę dla wyciszonych osób (już wkrótce)"
       )
       .setColor("RANDOM");
     return message.channel.send(embed);
