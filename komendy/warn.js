@@ -43,7 +43,7 @@ exports.run = async (client, message, args) => {
           .setFooter(`Ostrzeżona osoba posiada łącznie ${db.get(`${wUser}.warns`)} ostrzeżeń.`);
         message.channel.send(warnEmbed);
       }
-      } else {
+      } else if (db.get(`${message.guild.id}.modlogChannel`)) {
         if (reason === ``) {
         let warnEmbed = new Discord.RichEmbed()
           .setTitle(":white_check_mark: Pomyslnie ostrzeżono użytkownika")
