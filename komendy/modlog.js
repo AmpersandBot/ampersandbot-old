@@ -21,7 +21,7 @@ exports.run = async (client, message, args) => {
       return message.channel.send(embed);
     }
     if (args[0] == "setChannel") {
-      let modlogChannel = args.slice(0).join(" ");
+      let modlogChannel = args[1];
       db.set(`${message.guild.id}.modlogChannel`, modlogChannel);
       let embed = new Discord.RichEmbed()
         .setTitle("Ustawiono kanał do logowania akcji administracyjnych")
