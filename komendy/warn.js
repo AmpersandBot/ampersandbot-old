@@ -14,7 +14,6 @@ exports.run = async (client, message, args) => {
       .setColor("#ff0000");
     message.channel.send(errorEmbed);
   } else {
-    if (!wUser == message.author.id) {
       db.add(`${wUser}.warns`, 1);
       if (!db.get(`${message.guild.id}.modlogChannel`)) {
       if (reason === ``) {
@@ -75,12 +74,5 @@ exports.run = async (client, message, args) => {
         message.channel.send(`${wUser} został ostrzeżony pomyślnie. Osoba ostrzeżona posiada łącznie ${db.get(`${wUser}.warns`)} ostrzeżeń. Pełne logi z wykonanej akcji administracyjnej znajdują się na kanale <#${modlogChannel}>.`)
       }
       }
-    } else {
-      let embed = new Discord.RichEmbed()
-      .setTitle("Komenda nie została poprawnie wykonana!")
-      .setDescription("Zaraz chwila... czy ty chciałeś dodać sobie ostrzeżenie? Ja na to nie pozwolę!")
-      .setColor("#ff0000");
-      message.channel.send(embed);
     }
-  }
 };
