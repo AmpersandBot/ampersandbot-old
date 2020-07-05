@@ -2,7 +2,6 @@ const Discord = require("discord.js");
 const db = require("quick.db");
 
 exports.run = async (client, message) => {
-  if (!db.fetch(`${message.guild.id}.exceptionChannels`)) await db.set(`${message.guild.id}.exceptionChannels`, channelantiadSet);
   let prefix = db.fetch(`${message.guild.id}.prefix`);
   if (message.author.bot) return;
 
