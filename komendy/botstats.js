@@ -1,7 +1,7 @@
 const Discord = require("discord.js");
 const config = require("../config.json")
 const RAMusage = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);
-const percentMemory = (RAMusage / 512);
+const percentMemory = (RAMusage / 2048);
 
 exports.run = async(client, message, args) => {
     // do uptime
@@ -23,7 +23,7 @@ exports.run = async(client, message, args) => {
       .addField("Wersja AmpersandBota", `${config.wersja}`, true)
       .addField("Wersja discord.js", `${Discord.version}`, true)
       .addField("Uptime bota", (`${d}d ${godziny}h ${min}m ${sek}s`), true)
-      .addField("Użycie RAMu", `${RAMusage} MB / 512 MB (${(percentMemory * 100).toFixed(2)}% użycia)`, true)
+      .addField("Użycie RAMu", `${RAMusage} MB / 2048 MB (${(percentMemory * 100).toFixed(2)}% użycia)`, true)
       .addField("Ping", `${Math.floor(client.ping)} milisekund`, true)
       .addField("Liczba kanałów", client.channels.size, true)
       .addField("Liczba unikatowych użytkowników", client.users.size, true)
