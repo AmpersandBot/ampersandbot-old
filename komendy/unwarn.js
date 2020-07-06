@@ -7,6 +7,8 @@ exports.run = async(client, message, args) => {
     if (!db.fetch(`${wUser}.warns`)) await db.set(`${wUser}.warns`, 0);
     if (db.fetch(`${wUser}.warns`) < 1) return message.channel.send("Nie możesz usunąć ostrzeżenia osobie, która ich nie ma.");
     
+    if (message.member.hasPermission("KICK_MEMBERS")) return message.channel.send("Nie posiadasz wymaganych permisji do wywołania komendy.");
+
     db.subtract(`${wUser}.warns`, 1);
     if (reason == ``) {
     let embed = new Discord.RichEmbed()
