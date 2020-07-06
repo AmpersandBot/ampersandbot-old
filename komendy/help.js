@@ -17,7 +17,7 @@ exports.run = async (client, message, args) => {
     let helpCategories = new Discord.RichEmbed()
       .setTitle("Pomoc AmpersandBota")
       .setDescription(
-        "Oto lista kategorii dostępnych komend. Wpisz `a?help <kategoria>`, żeby dowiedzieć się, jakie komendy są obsługiwane.\nAmpersandBot obsługuje **54** komendy.\n\n- Informacyjne (9)\n- Deweloperskie (3)\n- Moderacja (7)\n- Zdjęcia (7)\n- Rozrywka (11)\n- Narzędzia (7)\n- Konfiguracja (6)\n- Ekonomia (4)"
+        "Oto lista kategorii dostępnych komend. Wpisz `a?help <kategoria>`, żeby dowiedzieć się, jakie komendy są obsługiwane.\nAmpersandBot obsługuje **56** komend.\n\n- Informacyjne (9)\n- Deweloperskie (3)\n- Moderacja (7)\n- Zdjęcia (7)\n- Rozrywka (11)\n- Narzędzia (7)\n- Konfiguracja (6)\n- Ekonomia (6)"
       )
       .setColor("RANDOM");
     return message.channel.send(helpCategories);
@@ -80,7 +80,7 @@ exports.run = async (client, message, args) => {
     let embed = new Discord.RichEmbed()
       .setTitle("Pomoc AmpersandBota")
       .setDescription(
-        "Komendy z kategorii Ekonomia:\n- `balance [@oznaczenie]` - sprawdź stan konta\n- `work` - podejmij pracę\n- `dorob` - zarób dodatkowe pieniądze\n- `pay <@oznaczenie> <liczba AmpersandCoins>` - przekaż pieniądze innej osobie"
+        "Komendy z kategorii Ekonomia:\n- `balance [@oznaczenie]` - sprawdź stan konta\n- `work` - podejmij pracę\n- `dorob` - zarób dodatkowe pieniądze\n- `pay <@oznaczenie> <liczba AmpersandCoins>` - przekaż pieniądze innej osobie\n- `deposit <liczba AmpersandCoins>` - wpłać pieniądze do banku\n- `withdraw <liczba AmpersandCoins>` - wypłać pieniądze z banku"
       )
       .setColor("RANDOM");
     return message.channel.send(embed);
