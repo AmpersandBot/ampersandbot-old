@@ -17,5 +17,5 @@ exports.run = async(client, message, args) => {
   .setTitle("Pomyślnie dokonano depozytu!")
   .setDescription(`Do banku wpłacono ${args[0]} AmpersandCoins.`)
   .setColor("GREEN");
-  message.channel.send(embed);
+  return message.channel.send(embed);
 }
