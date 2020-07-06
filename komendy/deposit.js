@@ -1,0 +1,21 @@
+const Discord = require("discord.js");
+const db = require("quick.db");
+
+exports.run = async(client, message, args) => {
+  if (!db.fetch(`${message.author.id}.ampersandCoins`)) await db.set(`${message.author.id}.ampersandCoins`, 0);
+  if (!db.fetch(`${message.author.id}.ampersandCoinsBank`)) await db.set(`${message.author.id}.ampersandCoinsBank`, 0);
+  
+  if (!args[0]) return message.channel.send("Do prawidłowego wywołania komendy brakuje argumentu `<liczba AmpersandCoins>`.")
+  
+  if (isNaN(args[0])) return message.channel.send("Podany argument nie jest liczbą. Upewnij się, że argument `<liczba AmpersandCoins>` jest prawidłowy.")
+  
+  if (args[0] < db.fetch(`${message.author.id}.ampersandCoins`)) return message.channel.send(`Balans konta jest niższy, niż liczba AmpersandCoins którą chcesz zdepozytować.\nNa koncie posiadasz ${db.get(`${message.author.id}.ampersandCoins`)} AmpersandCoins.`)
+  
+  db.add(`${message.author.id}.ampersandCoinsBank`, args[0]);
+  db.subtract(`${message.author.id}.ampersandCoins`, args[0]);
+  let embed = new Discord.RichEmbed()
+  .setTitle("Pomyślnie dokonano depozytu!")
+  .setDescription(`Do banku wpłacono ${args[0]} AmpersandCoins.`)
+  .setColor("GREEN");
+  message.channel.send(embed);
+}
