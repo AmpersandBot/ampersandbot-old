@@ -6,7 +6,7 @@ exports.run = async(client, message, args) => {
   let paidAmpersandCoins = args[1]; // liczba AmpersandCoins
   
   // jeżeli nie ma ID użytkownika
-  if (!ampersandCoinsReceiver) return message.channel.send("Musisz podać ID użytkownika, któremu chcesz przekazać AmpersandCoins.");
+  if (!ampersandCoinsReceiver) return message.channel.send("Musisz podać ID użytkownika (lub go oznaczyć), któremu chcesz przekazać AmpersandCoins.");
   
   // jeżeli nie podano liczby AmpersandCoins do przelania
   if (!paidAmpersandCoins) return message.channel.send("Nie podałeś liczby AmpersandCoins do przekazania.");
