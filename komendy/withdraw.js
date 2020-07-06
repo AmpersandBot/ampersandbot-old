@@ -9,7 +9,7 @@ exports.run = async(client, message, args) => {
   
   if (isNaN(args[0])) return message.channel.send("Podany argument nie jest liczbą. Upewnij się, że argument `<liczba AmpersandCoins>` jest prawidłowy.")
   
-  if (args[0] < db.fetch(`${message.author.id}.ampersandCoins`)) return message.channel.send(`Balans konta bankowego jest niższy, niż liczba AmpersandCoins którą chcesz wypłacić na swoje główne konto.\nW banku posiadasz ${db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins.`)
+  if (args[0] < db.fetch(`${message.author.id}.ampersandCoinsBank`)) return message.channel.send(`Balans konta bankowego jest niższy, niż liczba AmpersandCoins którą chcesz wypłacić na swoje główne konto.\nW banku posiadasz ${db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins.`)
   
   db.add(`${message.author.id}.ampersandCoins`, args[0]);
   db.subtract(`${message.author.id}.ampersandCoinsBank`, args[0]);
@@ -17,5 +17,5 @@ exports.run = async(client, message, args) => {
   .setTitle("Pomyślnie dokonano wypłaty!")
   .setDescription(`Z banku wypłacono ${args[0]} AmpersandCoins.`)
   .setColor("GREEN");
-  message.channel.send(embed);
+  return message.channel.send(embed);
 }
