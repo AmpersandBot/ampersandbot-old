@@ -9,12 +9,6 @@ exports.run = async(client, message, args) => {
     
     if (warnCount < 1) return message.channel.send("Nie możesz zresetować ostrzeżeń użytkownikowi nieposiadających ich.")
     
-    let embed = new Discord.RichEmbed()
-    .setTitle("Jesteś pewien?")
-    .setDescription(`Zresetowanie wszystkich ostrzeżeń będzie dotyczyło użytkownika <@${wUser}> oraz jest nieodwracalne. Kontynuować? Odpisz **tak** lub **nie**.`)
-    .setColor("#ffff00")
-    message.channel.send(embed);
-    if (message.content.startsWith(`tak`)) {
     	db.subtract(`${wUser}.warns`, warnCount)
         message.bulkDelete(2);
         let s_embed = new Discord.RichEmbed()
@@ -22,13 +16,4 @@ exports.run = async(client, message, args) => {
         .setDescription(`Zresetowano wszystkie ostrzeżenia oznaczonego użytkownika.`)
         .setColor("#ffff00")
         message.channel.send(s_embed);
-    }
-    if (message.content.startsWith(`nie`)) {
-        message.bulkDelete(2);
-        let s_embed = new Discord.RichEmbed()
-        .setTitle("Ostrzeżenia nie zostały zresetowane")
-        .setDescription(`Ostrzeżenia oznaczonego użytkownika nie zostały zresetowane.`)
-        .setColor("#ffff00")
-        message.channel.send(s_embed);
-    }
 }
