@@ -11,7 +11,7 @@ exports.run = async(client, message, args) => {
     if (reason == ``) {
     let embed = new Discord.RichEmbed()
     .setTitle("Ostrzeżenie zostało usunięte")
-    .addField(":bust_in_silhouette: Usunięto ostrzeżenie osobie", "<@${wUser}>", true)
+    .addField(":bust_in_silhouette: Usunięto ostrzeżenie osobie", `<@${wUser}>`, true)
     .addField(":cop: Moderator", `<@${message.author.id}>`, true)
     .addField(":notepad_spiral: Powód", `Brak powodu`)
     .setColor("#00ff00")
@@ -20,7 +20,7 @@ exports.run = async(client, message, args) => {
     } else {
     let embed = new Discord.RichEmbed()
     .setTitle("Ostrzeżenie zostało usunięte")
-    .addField(":bust_in_silhouette: Usunięto ostrzeżenie osobie", "<@${wUser}>", true)
+    .addField(":bust_in_silhouette: Usunięto ostrzeżenie osobie", `<@${wUser}>`, true)
     .addField(":cop: Moderator", `<@${message.author.id}>`, true)
     .addField(":notepad_spiral: Powód", `${reason}`)
     .setColor("#00ff00")
