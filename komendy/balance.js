@@ -11,7 +11,7 @@ exports.run = async (client, message, args) => {
       .setTitle("Stan twojego konta")
       .addField(`Na koncie posiadasz`, `${db.get(`${message.author.id}.ampersandCoins`)} AmpersandCoins`, true)
       .addField(`W banku posiadasz`, `${db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`, true)
-      .addField(`Wartość konta`, `${db.get(`${message.author.id}.ampersandCoins`) - db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`, true)
+      .addField(`Wartość konta`, `${db.get(`${message.author.id}.ampersandCoins`) + db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`, true)
       .setColor("RANDOM");
     return message.channel.send(embed);
   } else {
@@ -20,7 +20,7 @@ exports.run = async (client, message, args) => {
       .setDescription(`Sprawdzasz stan konta osoby ${ampersandCoinsBalance}.`)
       .addField(`Na koncie posiada`, `${db.get(`${ampersandCoinsBalance.id}.ampersandCoins`)} AmpersandCoins`)
       .addField(`W banku posiada`, `${db.get(`${ampersandCoinsBalance.id}.ampersandCoinsBank`)} AmpersandCoins`)
-      .addField(`Wartość konta`, `${db.get(`${message.author.id}.ampersandCoins`) - db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`)
+      .addField(`Wartość konta`, `${db.get(`${message.author.id}.ampersandCoins`) + db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`)
       .setColor("RANDOM");
     return message.channel.send(embed);
   }
