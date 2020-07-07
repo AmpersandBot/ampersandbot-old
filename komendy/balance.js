@@ -20,7 +20,7 @@ exports.run = async (client, message, args) => {
       .setDescription(`Sprawdzasz stan konta osoby ${ampersandCoinsBalance}.`)
       .addField(`Na koncie posiada`, `${db.get(`${ampersandCoinsBalance.id}.ampersandCoins`)} AmpersandCoins`)
       .addField(`W banku posiada`, `${db.get(`${ampersandCoinsBalance.id}.ampersandCoinsBank`)} AmpersandCoins`)
-      .addField(`Wartość konta`, `${db.get(`${message.author.id}.ampersandCoins`) + db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`)
+      .addField(`Wartość konta`, `${db.get(`${ampersandCoinsBalance.id}.ampersandCoins`) + db.get(`${ampersandCoinsBalance.id}.ampersandCoinsBank`)} AmpersandCoins`)
       .setColor("RANDOM");
     return message.channel.send(embed);
   }
