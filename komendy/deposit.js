@@ -9,7 +9,7 @@ exports.run = async(client, message, args) => {
   
   if (isNaN(args[0])) return message.channel.send("Podany argument nie jest liczbą. Upewnij się, że argument `<liczba AmpersandCoins>` jest prawidłowy.")
   
-  if (args[0] < db.fetch(`${message.author.id}.ampersandCoins`)) return message.channel.send(`Balans konta jest niższy, niż liczba AmpersandCoins którą chcesz zdepozytować.\nNa koncie posiadasz ${db.get(`${message.author.id}.ampersandCoins`)} AmpersandCoins.`)
+  if (db.fetch(`${message.author.id}.ampersandCoins`) < args[0]) return message.channel.send(`Balans konta jest niższy, niż liczba AmpersandCoins którą chcesz zdepozytować.\nNa koncie posiadasz ${db.get(`${message.author.id}.ampersandCoins`)} AmpersandCoins.`)
   
   db.add(`${message.author.id}.ampersandCoinsBank`, args[0]);
   db.subtract(`${message.author.id}.ampersandCoins`, args[0]);
