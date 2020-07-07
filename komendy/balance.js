@@ -5,6 +5,8 @@ exports.run = async (client, message, args) => {
   let ampersandCoinsBalance = message.mentions.users.first();
   if (!db.fetch(`${message.author.id}.ampersandCoins`)) await db.set(`${message.author.id}.ampersandCoins`, 0);
   if (!db.fetch(`${message.author.id}.ampersandCoinsBank`)) await db.set(`${message.author.id}.ampersandCoinsBank`, 0);
+  if (!db.fetch(`${ampersandCoinsBalance.id}.ampersandCoins`)) await db.set(`${ampersandCoinsBalance.id}.ampersandCoins`, 0);
+  if (!db.fetch(`${ampersandCoinsBalance.id}.ampersandCoinsBank`)) await db.set(`${ampersandCoinsBalance.id}.ampersandCoinsBank`, 0);
   
   if (!ampersandCoinsBalance) {
     let embed = new Discord.RichEmbed()
