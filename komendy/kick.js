@@ -15,7 +15,7 @@ exports.run = async (client, message, args) => {
     if (user) {
       const member = message.guild.member(user);
       if (member) {
-        if (!user == message.author) {
+        if (!message.author) {
           member
             .kick(reason)
             .then(() => {
