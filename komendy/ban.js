@@ -15,12 +15,9 @@ exports.run = async (client, message, args) => {
     if (user) {
       const member = message.guild.member(user);
       if (member) {
-        if (!args[0] == `<@${message.author.id}>`) {
           member
             .ban(reason)
             .then(() => {
-            let modlogChannel = db.get(`${message.guild.id}.modlogChannel`)
-            if (!modlogChannel) { 
               let banEmbed = new Discord.RichEmbed()
                 .setTitle(":white_check_mark: Pomyślnie zbanowano członka!")
                 .addField("Zbanowana osoba", member, true)
@@ -30,18 +27,6 @@ exports.run = async (client, message, args) => {
                 .setFooter(`AmpersandBot powered by ${config.autor}`)
                 .setTimestamp();
               message.channel.send(banEmbed);
-            } else {
-              let banEmbed = new Discord.RichEmbed()
-                .setTitle(":white_check_mark: Osoba została zbanowana")
-                .addField("Zbanowana osoba", member, true)
-                .addField("Moderator", `<@${message.author.id}>`, true)
-                .addField("Powód", reason, true)
-                .setColor("#00cc00")
-                .setFooter(`AmpersandBot powered by ${config.autor}`)
-                .setTimestamp();
-              client.channels.get(modlogChannel).send(embed);
-              message.channel.send(`${member} został zbanowany pomyślnie. Pełne logi z wykonanej akcji administracyjnej znajdują się na kanale <#${modlogChannel}>.`)
-            }
             })
             .catch(err => {
               let errorEmbed = new Discord.RichEmbed()
@@ -58,15 +43,6 @@ exports.run = async (client, message, args) => {
               message.channel.send(errorEmbed);
               console.error(err);
             });
-        } else {
-          let embed = new Discord.RichEmbed()
-            .setTitle("Nie możesz zbanować samego siebie.")
-            .setDescription(
-              "Zbanowałeś samego siebie... czekaj, przecież tak nie wolno!"
-            )
-            .setColor("#ff0000");
-          message.channel.send(embed);
-        }
       } else {
         let errorEmbed = new Discord.RichEmbed()
           .setTitle(":warning: Błąd")
