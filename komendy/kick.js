@@ -14,7 +14,7 @@ exports.run = async (client, message, args) => {
     const user = message.mentions.users.first();
     if (user) {
       const member = message.guild.member(user);
-      if (!member == message.author.id) {
+      if (member) {
           member
             .kick(reason)
             .then(() => {
@@ -41,13 +41,6 @@ exports.run = async (client, message, args) => {
               return message.channel.send(errorEmbed);
               console.error(err);
             });
-        } else {
-          let embed = new Discord.RichEmbed()
-            .setTitle("Nie możesz wyrzucić samego siebie!")
-            .setDescription("Wyrzuciłeś samego siebie z serwera... czekaj, tak nie można!")
-            .setColor("#ff0000");
-          return message.channel.send(embed);
-        }
       } else {
         let errorEmbed = new Discord.RichEmbed()
           .setTitle(":warning: Błąd")
