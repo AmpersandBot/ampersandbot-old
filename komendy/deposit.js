@@ -11,6 +11,15 @@ exports.run = async(client, message, args) => {
   
   if (db.fetch(`${message.author.id}.ampersandCoins`) < args[0]) return message.channel.send(`Balans konta jest niższy, niż liczba AmpersandCoins którą chcesz zdepozytować.\nNa koncie posiadasz ${db.get(`${message.author.id}.ampersandCoins`)} AmpersandCoins.`)
   
+  if (args[0] == "all") {
+  db.add(`${message.author.id}.ampersandCoinsBank`, db.get(`${message.author.id}.ampersandCoins`));
+  db.subtract(`${message.author.id}.ampersandCoins`, db.get(`${message.author.id}.ampersandCoins`));
+  let embed = new Discord.RichEmbed()
+  .setTitle("Pomyślnie dokonano depozytu!")
+  .setDescription(`Do banku wpłacono ${args[0]} AmpersandCoins.`)
+  .setColor("GREEN");
+  return message.channel.send(embed);
+  } else {
   db.add(`${message.author.id}.ampersandCoinsBank`, args[0]);
   db.subtract(`${message.author.id}.ampersandCoins`, args[0]);
   let embed = new Discord.RichEmbed()
@@ -18,4 +27,5 @@ exports.run = async(client, message, args) => {
   .setDescription(`Do banku wpłacono ${args[0]} AmpersandCoins.`)
   .setColor("GREEN");
   return message.channel.send(embed);
+}
 }
