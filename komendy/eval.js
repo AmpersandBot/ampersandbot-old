@@ -10,7 +10,7 @@ exports.run = async (client, message) => {
   let cToken = new RegExp(client.token, "g"); //zostawić 'g'
 
   let nEmbed = new Discord.RichEmbed()
-    .setTitle("<:error:707167053693321236> Brak uprawnień!")
+    .setTitle("<:error:707169621719121960> Brak uprawnień!")
     .setDescription(
       "Wygląda na to, że dostęp do tej komendy mają jedynie deweloperzy AmpersandBota."
     )
@@ -20,7 +20,7 @@ exports.run = async (client, message) => {
     return message.channel.send(nEmbed);
   if (!args[0]) {
     let emb = new Discord.RichEmbed()
-      .setTitle("Eval")
+      .setTitle("<:info:707169621635104839> Eval")
       .addField("Kod wejściowy:", `\`\`\`js\nBrak danych.\`\`\``)
       .addField("Rezultat:", `\`\`\`js\nBrak danych.\`\`\``);
 
@@ -48,6 +48,6 @@ exports.run = async (client, message) => {
 
     return message.channel.send(emb);
   } catch (err) {
-    message.channel.send(`<:error:707167053693321236> Wystąpił błąd podczas kompilowania kodu.\`\`\`xl\n${clean(err)}\n\`\`\``);
+    message.channel.send(`<:error:707169621719121960> Wystąpił błąd podczas kompilowania kodu.\`\`\`xl\n${clean(err)}\n\`\`\``);
   }
 };
