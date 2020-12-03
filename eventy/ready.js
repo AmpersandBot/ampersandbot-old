@@ -8,7 +8,7 @@ exports.run = (client, guild, members) => {
   console.log("Online!");
   var statuses = [
     `Domyślny prefix to a? - skonfiguruj swój własny prefix komendą a?setprefix`,
-    `na ${client.guilds.cahce.size} serwerach`,
+    `na ${client.guilds.cache.size} serwerach`,
     `w której obsługuję ${client.users.cache.size} użytkowników`,
     `Chcesz zaprosić bota? Wpisz a?invite!`,
     `Wersja ${wersja}`,
