@@ -24,10 +24,10 @@ exports.run = async(client, message, args) => {
       .addField("Wersja discord.js", `${Discord.version}`, true)
       .addField("Uptime bota", (`${d}d ${godziny}h ${min}m ${sek}s`), true)
       .addField("Użycie RAMu", `${RAMusage} MB / 4096 MB (${(percentMemory * 100).toFixed(2)}% użycia)`, true)
-      .addField("Ping", `${Math.floor(client.ping)} milisekund`, true)
-      .addField("Liczba kanałów", client.channels.cache.size, true)
-      .addField("Liczba unikatowych użytkowników", client.users.cache.size, true)
-      .addField("Liczba serwerów na których jest bot", client.guilds.cache.size, true)
+      .addField("Ping", `${Math.floor(client.ws.ping)} milisekund`, true)
+      .addField("Liczba kanałów", client.channels.cache.size.toLocaleString(), true)
+      .addField("Liczba unikatowych użytkowników", client.users.cache.size.toLocaleString(), true)
+      .addField("Liczba serwerów na których jest bot", client.guilds.cache.size.toLocaleString(), true)
       .setFooter("Chciałbyś dodać bota na serwer? Wpisz a?invite!")
       .setTimestamp();
     message.channel.send(stats);
