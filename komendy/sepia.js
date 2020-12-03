@@ -10,7 +10,7 @@ exports.run = async (client, message, args) => {
       message.channel.send({ file: buffer });
     });
   } if (!imgURL) {
-    let infoEmbed = new Discord.RichEmbed()
+    let infoEmbed = new Discord.MessageEmbed()
       .setTitle(":information_source: Prawidłowe użycie komendy")
       .setDescription(
         "**Użycie komendy:** a?sepia <URL obrazka>\n**Przykład:** a?sepia https://cdn.discordapp.com/attachments/638037410906898445/661984938551148568/OIP.png"

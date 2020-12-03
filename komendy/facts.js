@@ -14,7 +14,7 @@ exports.run = async (client, message, args) => {
     message.channel.send(embed);
   } else {
     const url = client.afnote.image.facts({ text: args.join(' ') });
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setImage(url)
       .setFooter("Powered by api.alexflipnote.dev")
       .setTimestamp();

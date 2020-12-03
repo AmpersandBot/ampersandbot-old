@@ -20,7 +20,7 @@ exports.run = async(client, message, args) => {
   // jeżeli wszystko się zgadza
   db.subtract(`${message.author.id}.ampersandCoins`, paidAmpersandCoins);
   db.add(`${ampersandCoinsReceiver}.ampersandCoins`, paidAmpersandCoins);
-  let embed = new Discord.RichEmbed()
+  let embed = new Discord.MessageEmbed()
   .setTitle("Przekazywanie pieniędzy")
   .setDescription(`Przekazujesz użytkownikowi <@${ampersandCoinsReceiver}> ${paidAmpersandCoins} AmpersandCoins`)
   .setColor("GREEN");

@@ -7,7 +7,7 @@ exports.run = async (client, message, args) => {
   if (!db.fetch(`${wUser}.warns`)) await db.set(`${wUser}.warns`, 0);
   let reason = args.join(" ").slice(22);
   if (!message.member.hasPermission("KICK_MEMBERS")) {
-    let errorEmbed = new Discord.RichEmbed()
+    let errorEmbed = new Discord.MessageEmbed()
       .setTitle(":warning: Błąd")
       .setDescription(
         "Nie posiadasz wystarczających permisji do wywołania tej komendy."
@@ -18,7 +18,7 @@ exports.run = async (client, message, args) => {
       db.add(`${wUser}.warns`, 1);
       if (!db.get(`${message.guild.id}.modlogChannel`)) {
       if (reason === ``) {
-        let warnEmbed = new Discord.RichEmbed()
+        let warnEmbed = new Discord.MessageEmbed()
           .setTitle(":white_check_mark: Pomyslnie ostrzeżono użytkownika")
           .addField(":question: Ostrżeżony użytkownik", wUser, true)
           .addField(":cop: Moderator", `<@${message.author.id}>`, true)
@@ -31,7 +31,7 @@ exports.run = async (client, message, args) => {
           .setFooter(`Ostrzeżona osoba posiada łącznie ${db.get(`${wUser}.warns`)} ostrzeżeń.`);
         message.channel.send(warnEmbed);
       } else {
-        let warnEmbed = new Discord.RichEmbed()
+        let warnEmbed = new Discord.MessageEmbed()
           .setTitle(":white_check_mark: Pomyslnie ostrzeżono użytkownika")
           .addField(":question: Ostrżeżony użytkownik", wUser, true)
           .addField(":cop: Moderator", `<@${message.author.id}>`, true)
@@ -46,7 +46,7 @@ exports.run = async (client, message, args) => {
       }
       } else if (db.get(`${message.guild.id}.modlogChannel`)) {
         if (reason === ``) {
-        let warnEmbed = new Discord.RichEmbed()
+        let warnEmbed = new Discord.MessageEmbed()
           .setTitle(":white_check_mark: Pomyslnie ostrzeżono użytkownika")
           .addField(":question: Ostrżeżony użytkownik", wUser, true)
           .addField(":cop: Moderator", `<@${message.author.id}>`, true)
@@ -60,7 +60,7 @@ exports.run = async (client, message, args) => {
         client.channels.get(db.get(`${message.guild.id}.modlogChannel`)).send(warnEmbed);
         message.channel.send(`${wUser} został ostrzeżony pomyślnie. Osoba ostrzeżona posiada łącznie ${db.get(`${wUser}.warns`)} ostrzeżeń. Pełne logi z wykonanej akcji administracyjnej znajdują się na kanale <#${modlogChannel}>.`)
       } else {
-        let warnEmbed = new Discord.RichEmbed()
+        let warnEmbed = new Discord.MessageEmbed()
           .setTitle(":white_check_mark: Pomyslnie ostrzeżono użytkownika")
           .addField(":question: Ostrżeżony użytkownik", wUser, true)
           .addField(":cop: Moderator", `<@${message.author.id}>`, true)

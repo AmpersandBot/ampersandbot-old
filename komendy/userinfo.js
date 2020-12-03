@@ -12,7 +12,7 @@ exports.run = async (client, message, args) => {
   let joined = moment(user.joinedAt).format("LLLL");
   let isBot = user.bot;
   isBot ? (isBot = "Tak") : (isBot = "Nie");
-  let userembed = new Discord.RichEmbed()
+  let userembed = new Discord.MessageEmbed()
     .setTitle(`${user.username} - informacje`)
     .setColor("RANDOM")
     .setThumbnail(user.avatarURL)

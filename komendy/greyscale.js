@@ -11,7 +11,7 @@ exports.run = async (client, message, args) => {
     });
   }
   if (!imgURL) {
-    let infoEmbed = new Discord.RichEmbed()
+    let infoEmbed = new Discord.MessageEmbed()
       .setTitle(":information_source: Prawidłowe użycie komendy")
       .setDescription(
         "**Użycie komendy:** a?greyscale <URL obrazka>\n**Przykład:** a?greyscale https://cdn.discordapp.com/attachments/638037410906898445/661984938551148568/OIP.png"

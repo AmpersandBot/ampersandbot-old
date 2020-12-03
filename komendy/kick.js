@@ -4,7 +4,7 @@ const config = require("../config.json");
 
 exports.run = async (client, message, args) => {
   if (!message.member.hasPermission("KICK_MEMBERS")) {
-    let errorEmbed = new Discord.RichEmbed()
+    let errorEmbed = new Discord.MessageEmbed()
       .setTitle(":no_entry: Brak permisji!")
       .setDescription("Nie posiadasz permisji do wyrzucania członków.")
       .setColor("#ff0000");
@@ -18,7 +18,7 @@ exports.run = async (client, message, args) => {
           member
             .kick(reason)
             .then(() => {
-              let kickEmbed = new Discord.RichEmbed()
+              let kickEmbed = new Discord.MessageEmbed()
                 .setTitle(":white_check_mark: Pomyślnie wyrzucono członka!")
                 .addField("Wyrzucona osoba", member, true)
                 .addField("Moderator", `<@${message.author.id}>`, true)
@@ -29,7 +29,7 @@ exports.run = async (client, message, args) => {
               return message.channel.send(kickEmbed);
             })
             .catch(err => {
-              let errorEmbed = new Discord.RichEmbed()
+              let errorEmbed = new Discord.MessageEmbed()
                 .setTitle(":warning: Błąd")
                 .setDescription("Nie byłem w stanie wyrzucić członka z serwera. Możliwe, że nie posiadam permisji do wyrzucania członków, lub ustawiłeś niżej moją rolę w hierarchii.")
                 .setColor("#ff0000")
@@ -42,14 +42,14 @@ exports.run = async (client, message, args) => {
               console.error(err);
             });
       } else {
-        let errorEmbed = new Discord.RichEmbed()
+        let errorEmbed = new Discord.MessageEmbed()
           .setTitle(":warning: Błąd")
           .setDescription("Tej osoby nie ma na serwerze.")
           .setColor("#ff0000");
         return message.channel.send(errorEmbed);
       }
     } else {
-      let errorEmbed = new Discord.RichEmbed()
+      let errorEmbed = new Discord.MessageEmbed()
         .setTitle(":information_source: Prawidłowe użycie komendy")
         .setDescription("**Użycie komendy:** a?kick <@zaczepka> [powód]\n**Przykład:** a?kick @osoba powód")
         .setColor("#000fff");

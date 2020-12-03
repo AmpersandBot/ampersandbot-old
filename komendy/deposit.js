@@ -13,7 +13,7 @@ exports.run = async(client, message, args) => {
  
   db.add(`${message.author.id}.ampersandCoinsBank`, args[0]);
   db.subtract(`${message.author.id}.ampersandCoins`, args[0]);
-  let embed = new Discord.RichEmbed()
+  let embed = new Discord.MessageEmbed()
   .setTitle("Pomyślnie dokonano depozytu!")
   .setDescription(`Do banku wpłacono ${args[0]} AmpersandCoins.`)
   .setColor("GREEN");

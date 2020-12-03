@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 
 exports.run = async (client, message, args) => {
   if (!message.member.hasPermission("MANAGE_MESSAGES")) {
-    let noPermsEmbed = new Discord.RichEmbed()
+    let noPermsEmbed = new Discord.MessageEmbed()
     .setTitle(":no_entry: Brak dostępu!")
     .setDescription("Wymagane permisje do wywołania komendy: `Zarządzanie wiadomościami`")
     .setColor("#ff0000");
@@ -10,14 +10,14 @@ exports.run = async (client, message, args) => {
   } else {
     let ankietaText = args.join(" ");
     if (!ankietaText) {
-      let error = new Discord.RichEmbed()
+      let error = new Discord.MessageEmbed()
         .setTitle("Wystąpił błąd")
         .setDescription("Nie podałeś treści ankiety.")
         .setColor("#ff0000");
       message.channel.send(error);
     } else {
       message.delete();
-      let poll = new Discord.RichEmbed()
+      let poll = new Discord.MessageEmbed()
         .setTitle("Ankieta!")
         .setDescription(ankietaText)
         .setFooter(
@@ -34,7 +34,7 @@ exports.run = async (client, message, args) => {
           message.react("👎");
         })
         .catch(err => {
-          let error = new Discord.RichEmbed()
+          let error = new Discord.MessageEmbed()
             .setTitle("Wystąpił błąd")
             .setDescription(
               "Prawdopodobnie nie mam permisji do ukończenia tej komendy."

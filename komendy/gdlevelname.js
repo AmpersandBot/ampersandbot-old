@@ -23,7 +23,7 @@ exports.run = async(client, message, args) => {
     "Wild Layout Vortex"
   ]
   let name = names[Math.floor(Math.random() * names.length)]
-  let embed = new Discord.RichEmbed()
+  let embed = new Discord.MessageEmbed()
   .setTitle("Generator losowych nazw poziomów Geometry Dash")
   .setDescription("Wylosowana nazwa: ", name)
   .setColor("RANDOM");

@@ -4,7 +4,7 @@ const db = require("quick.db") // jak coś zrobimy konfigurowalną rolę dla wyc
 exports.run =  (client, message, args) => {
   let mutedRole = message.guild.roles.find(x => x.name === db.fetch(`${message.guild.id}.mutedRole`));
   if (!mutedRole) {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
     .setTitle("Wystąpił błąd")
     .setDescription("Nie znaleziono roli o nazwie **Wyciszony**.\nUruchom komendę `a?mutedrole create` lub `a?mutedrole set <nazwa roli>`, aby ustawić rolę.")
     .setColor("RED")

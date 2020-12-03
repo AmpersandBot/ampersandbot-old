@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const config = require("../config.json");
 
 exports.run = async(client, message, args) => {
-  let infoEmbed = new Discord.RichEmbed()
+  let infoEmbed = new Discord.MessageEmbed()
       .setTitle(":wave: Czesc! Jestem AmpersandBot.")
       .addField(
         "Kim jestem?",

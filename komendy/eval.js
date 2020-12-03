@@ -9,7 +9,7 @@ exports.run = async (client, message) => {
   ];
   let cToken = new RegExp(client.token, "g"); //zostawić 'g'
 
-  let nEmbed = new Discord.RichEmbed()
+  let nEmbed = new Discord.MessageEmbed()
     .setTitle("<:error:707169621719121960> Brak uprawnień!")
     .setDescription(
       "Wygląda na to, że dostęp do tej komendy mają jedynie deweloperzy AmpersandBota."
@@ -19,7 +19,7 @@ exports.run = async (client, message) => {
   if (!evalUsers.includes(message.author.id))
     return message.channel.send(nEmbed);
   if (!args[0]) {
-    let emb = new Discord.RichEmbed()
+    let emb = new Discord.MessageEmbed()
       .setTitle("<:info:707169621635104839> Eval")
       .addField("Kod wejściowy:", `\`\`\`js\nBrak danych.\`\`\``)
       .addField("Rezultat:", `\`\`\`js\nBrak danych.\`\`\``);
@@ -40,7 +40,7 @@ exports.run = async (client, message) => {
 
     if (typeof evaled !== "string") evaled = require("util").inspect(evaled);
 
-    let emb = new Discord.RichEmbed()
+    let emb = new Discord.MessageEmbed()
       .setTitle("<:info:707168503077273630> Eval")
       .setColor("#00ff00")
       .addField("Kod wejściowy:", `\`\`\`js\n${code}\`\`\``)

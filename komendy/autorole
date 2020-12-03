@@ -3,7 +3,7 @@ const db = require("quick.db");
 
 exports.run = async (client, message, args) => {
   if (!message.member.hasPermission("MANAGE_GUILD")) {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle(":no_entry: Brak dostępu!")
       .setDescription(
         "Wymagane permisje do wywołania komendy: Zarządzanie serwerem"
@@ -13,7 +13,7 @@ exports.run = async (client, message, args) => {
   }
 
   if (!args[0]) {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle("Poprawne użycie komendy")
       .setDescription(
         "Przykłady: \n`a?autorole enable/disable`\n`a?autorole setrole <ID roli>`"
@@ -24,7 +24,7 @@ exports.run = async (client, message, args) => {
 
   if (args[0] == "enable") {
     db.set(`${message.guild.id}.isAutorole`, "enabled");
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle(":white_check_mark: Pomyślnie włączono autorolę")
       .setDescription(
         "Autorola została pomyślnie włączona i będzie nadawać rolę skonfigurowaną przez administratora po dołączeniu nowego użytkownika."
@@ -34,7 +34,7 @@ exports.run = async (client, message, args) => {
   }
   if (args[0] == "disable") {
     db.set(`${message.guild.id}.isAutorole`, "disabled");
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle(":white_check_mark: Pomyślnie wyłączono autorolę")
       .setDescription(
         "Od teraz bot nie będzie nadawał roli wyznaczonej przez administratora po dołączeniu użytkownika."
@@ -44,7 +44,7 @@ exports.run = async (client, message, args) => {
   }
   if (args[0] == "setrole") {
     db.set(`${message.guild.id}.roleGiven`, args[1]);
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle(":white_check_mark: Pomyślnie ustawiono autorolę")
       .setDescription(
         `Bot będzie nadawać rolę (gdy autorola została włączona komendą **a?autorole enable**) po dołączeniu nowego użytkownika.`
@@ -54,7 +54,7 @@ exports.run = async (client, message, args) => {
     return message.channel.send(embed);
   }
   if (args[0] == "get") {
-    let emb = new Discord.RichEmbed()
+    let emb = new Discord.MessageEmbed()
     .setTitle("Autorola")
     .setDescription(`${db.fetch(`${message.guild.id}.isAutorole`) === "disabled" ? "Autorola jest obecnie `wyłączona`" : "Autorola jest `włączona`"}\n${db.fetch(`${message.guild.id}.isAutorole`) !== "disabled" && db.fetch(`${message.guild.id}.roleGiven`) ? `Autorola to <@&${db.fetch(`${message.guild.id}.roleGiven`)}>` : null}`)
     .setColor("RANDOM")

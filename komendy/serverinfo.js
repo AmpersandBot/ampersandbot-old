@@ -9,7 +9,7 @@ exports.run = async(client, message, args) => {
       message.guild.afkChannelID = "Brak kanału AFK";
     }
 
-    let infoEmbed = new Discord.RichEmbed()
+    let infoEmbed = new Discord.MessageEmbed()
       .setTitle(message.guild.name + ` - informacje`)
       .addField("Stworzony dnia ", moment(message.guild.createdAt).format("LLLL"))
       .addField("Dołączyłeś na ten serwer ", moment(message.guild.joinedAt).format("LLLL"))

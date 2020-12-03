@@ -11,7 +11,7 @@ exports.run = async(client, message, args) => {
 
     db.subtract(`${wUser}.warns`, 1);
     if (reason == ``) {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
     .setTitle("Ostrzeżenie zostało usunięte")
     .addField(":bust_in_silhouette: Usunięto ostrzeżenie osobie", `<@${wUser}>`, true)
     .addField(":cop: Moderator", `<@${message.author.id}>`, true)
@@ -20,7 +20,7 @@ exports.run = async(client, message, args) => {
     .setFooter(`Osoba posiada teraz ${db.get(`${wUser}.warns`)} ostrzeżeń.`);
     message.channel.send(embed);
     } else {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
     .setTitle("Ostrzeżenie zostało usunięte")
     .addField(":bust_in_silhouette: Usunięto ostrzeżenie osobie", `<@${wUser}>`, true)
     .addField(":cop: Moderator", `<@${message.author.id}>`, true)

@@ -13,7 +13,7 @@ exports.run = async (client, message, args) => {
         let wilgotnosc = json.wilgotnosc_wzgledna;
         let cisnienie = json.cisnienie;
         
-        let embed = new Discord.RichEmbed()
+        let embed = new Discord.MessageEmbed()
         .setTitle("Pogoda dla wybranego miasta")
         .setDescription("Dane są pobierane z serwerów IMGW. Wybrane miasto: " + args[0])
         .addField("Stacja pomiarowa", stacja, true)
@@ -26,7 +26,7 @@ exports.run = async (client, message, args) => {
       }
     );
   } else {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
     .setTitle("Nie podałeś miasta, dla którego mam sprawdzić pogodę!")
     .setDescription("Poprawne użycie: `a?pogoda <miasto>`")
     .setColor("RED");

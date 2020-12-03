@@ -25,14 +25,14 @@ exports.run = async(client, message, args) => {
   if (winningChance => 50) {
     db.subtract(accountBalance, bet)
     db.add(accountBalance, reward);
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
     .setTitle("Wygrywasz w ruletkę!")
     .addField(":euro: Obstawiona kwota", `${bet} AmpersandCoins`, true)
     .addField(":moneybag: Nagroda", `${reward} AmpersandCoins`, true)
     .setColor("GREEN")
     message.channel.send(embed)
   } else {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
     db.subtract(accountBalance, bet)
     .setTitle("Przegrywasz!")
     .setDescription("Cała twoja stawka przepadła.")

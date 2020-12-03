@@ -16,7 +16,7 @@ exports.run = async (client, message, args) => {
   ];
 
   if (!text[0]) {
-    let errorEmbed = new Discord.RichEmbed()
+    let errorEmbed = new Discord.MessageEmbed()
       .setTitle("Generator pop-upów Geometry Dash")
       .setDescription("Wymagane argumenty do wywołania komendy: `tekst`")
       .setColor("#ff0000")
@@ -26,7 +26,7 @@ exports.run = async (client, message, args) => {
   } else {
     let randomColor = colors[Math.floor(Math.random() * colors.length)];
     let textToSend = `https://gdcolon.com/tools/gdtextbox/img/${text}?color=${randomColor}&name=${message.author.username}&char=scratch`;
-    let comment = new Discord.RichEmbed()
+    let comment = new Discord.MessageEmbed()
       .setTitle("Generator pop-upów Geometry Dash")
       .setImage(textToSend)
       .setColor("RANDOM");

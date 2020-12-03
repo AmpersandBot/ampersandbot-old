@@ -3,7 +3,7 @@ const db = require("quick.db"); // do konfiguracji
 
 exports.run = async (client, message, args) => {
   if (!message.member.hasPermission == "MANAGE_CHANNELS") {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle("Brak permisji!")
       .setDescription(
         "Nie posiadasz wymaganej permisji do uruchomienia komendy (Zarządzanie kanałami)."
@@ -19,7 +19,7 @@ exports.run = async (client, message, args) => {
           x => x.name === `${message.guild.id}.mutedRole`
         )
       ) {
-        let embed = new Discord.RichEmbed()
+        let embed = new Discord.MessageEmbed()
           .setTitle("Wystąpił błąd")
           .setDescription(
             "Rola dla wyciszonych użytkowników została już ustawiona."
@@ -28,7 +28,7 @@ exports.run = async (client, message, args) => {
         return message.channel.send(embed);
       } else {
         if (!message.guild.me.hasPermission("MANAGE_CHANNELS")) {
-          let embed = new Discord.RichEmbed()
+          let embed = new Discord.MessageEmbed()
             .setTitle("Wystąpił błąd")
             .setDescription(
               "Bot nie ma uprawnień do zarządzania kanałami. Sprawdź, czy bot posiada takie uprawnienie."
@@ -47,7 +47,7 @@ exports.run = async (client, message, args) => {
             });
           });
           await db.set(`${message.guild.id}.mutedRole`, "Wyciszony");
-          let embed = new Discord.RichEmbed()
+          let embed = new Discord.MessageEmbed()
             .setTitle(
               "Rola dla wyciszonych użytkowników została skonfigurowana"
             )
@@ -63,7 +63,7 @@ exports.run = async (client, message, args) => {
       let role = message.mentions.roles.first();
       message.channel.send(role.name)
     } else {
-      let embed = new Discord.RichEmbed()
+      let embed = new Discord.MessageEmbed()
       .setTitle('Wystąpił błąd')
       .setDescription("Nie wybrano opcji. Wybierz jedną z poniższych: \n`a?mutedrole create`, aby automatycznie utworzyć i skonfigurować rolę, lub `a?mutedrole set <nazwa-roli>`, aby ustawić rolę dla wyciszonych użytkowników.")
       .setColor("RED")

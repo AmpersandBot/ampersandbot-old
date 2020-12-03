@@ -26,7 +26,7 @@ exports.run = async (client, message, args) => {
       talkedRecently.delete(message.author.id);
     }, 3600000);
     db.add(`${message.author.id}.ampersandCoins`, salary);
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle("Dorabianie")
       .setDescription(finalWorkString + " AmpersandCoins")
       .setColor("RANDOM");

@@ -11,7 +11,7 @@ exports.run = async(client, message, args) => {
     
     	db.subtract(`${wUser}.warns`, warnCount)
         message.bulkDelete(2);
-        let s_embed = new Discord.RichEmbed()
+        let s_embed = new Discord.MessageEmbed()
         .setTitle("Ostrzeżenia zostały zresetowane")
         .setDescription(`Zresetowano wszystkie ostrzeżenia oznaczonego użytkownika.`)
         .setColor("#ffff00")
