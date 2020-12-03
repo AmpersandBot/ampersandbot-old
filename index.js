@@ -4,6 +4,7 @@ const app = express();
 const client = new Discord.Client();
 const db = require("quick.db");
 const fs = require("fs");
+const AlexFlipnote = require('alexflipnote.js');
 const wersja = require("./config.json");
 
 // dashboard
@@ -40,6 +41,7 @@ const listener = app.listen(process.env.PORT, () => {
 client.commands = new Discord.Collection();
 client.aliases = new Discord.Collection();
 client.events = new Discord.Collection();
+client.afnote = new AlexFlipnote(process.env.alex_flipnote_token);
 
 fs.readdir("./komendy/", (err, files) => {
   if (err) return console.log(err);
