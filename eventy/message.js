@@ -6,7 +6,7 @@ exports.run = async (client, message) => {
   if (message.author.bot) return;
 
   if (message.content.startsWith(prefix)) {
-    let globalbanembed = new Discord.RichEmbed()
+    let globalbanembed = new Discord.MessageEmbed()
       .setTitle("Nie możesz wywołać tej komendy!")
       .setDescription("Zostałeś globalnie zbanowany z używania AmpersandBota. Skontaktuj się z deweloperami, gdybyś chciał się odwołać.")
       .setFooter("Chcesz się odwołać? Napisz do dewelopera bota.")
@@ -29,7 +29,7 @@ exports.run = async (client, message) => {
     if (message.channel.id == db.get(`${message.guild.id}.exceptionChannels`)) return;
     
     message.delete();
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setDescription(`<@${message.author.id}>, nie możesz się tutaj reklamować!`)
       .setColor("RED");
     return message.channel.send(embed);
