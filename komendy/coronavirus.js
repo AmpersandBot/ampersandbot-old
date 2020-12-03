@@ -3,7 +3,7 @@ const Discord = require("discord.js");
 exports.run = (client, message, args) => {
   try {
     if (!args[0]) {
-      request(`https://disease.sh/v2/all`, function(error, response, body) {
+      request(`https://disease.sh/v3/covid-19/all`, (error, response, body) => {
         let json = JSON.parse(body);
         let confirmed = json.cases;
         let deaths = json.deaths;
@@ -20,7 +20,7 @@ exports.run = (client, message, args) => {
         var seconds = "0" + date.getSeconds();
         var ods = hours + ":" + minutes.substr(-2) + ":" + seconds.substr(-2);*/
 
-        const tekstemb = new Discord.RichEmbed()
+        const tekstemb = new Discord.MessageEmbed()
           .setColor("RANDOM")
           .setTitle("Globalne statystyki COVID-19:")
           .addField("Przeprowadzonych testów:", tests + ` (średnio ${testsAverage.toFixed(1)} na jeden przypadek)`, true)
@@ -36,11 +36,7 @@ exports.run = (client, message, args) => {
       });
     }
     if (args[0]) {
-      request(`https://disease.sh/v2/countries/${args[0]}`, function(
-        error,
-        response,
-        body
-      ) {
+      request(`https://disease.sh/v3/covid-19/countries/${args[0]}`, (error, response, body) => {
         let json = JSON.parse(body);
         let confirmed = json.cases;
         let deaths = json.deaths;
@@ -49,7 +45,7 @@ exports.run = (client, message, args) => {
         let testsAverage = tests / confirmed;
         let todayConfirmed = json.todayCases;
         let todayDeaths = json.todayDeaths;
-        let tekemb = new Discord.RichEmbed()
+        let tekemb = new Discord.MessageEmbed()
           .setColor("RANDOM")
           .setTitle("Statystyki COVID-19 dla " + args[0] + ":")
           .addField("Przeprowadzonych testów:", tests + ` (średnio ${testsAverage.toFixed(1)} na jeden przypadek)`, true)
@@ -64,7 +60,7 @@ exports.run = (client, message, args) => {
       });
     }
   } catch (err) {
-    const txtemb = new Discord.RichEmbed()
+    const txtemb = new Discord.MessageEmbed()
       .setColor("RANDOM")
       .setTitle("Wystąpił nieoczekiwany błąd.")
       .setDescription("```" + err + "```")
