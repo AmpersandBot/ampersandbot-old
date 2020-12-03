@@ -2,11 +2,12 @@ const Discord = require("discord.js");
 
 exports.run = async (client, message, args) => {
   // przykładowe użycie: a?captcha <tekst>
-  /*let text = args.join(" ");
+  let text = args.join(" ");
   if (!text) {
-    let embed = new Discord.RichEmbed()
+    const url = client.afnote.image.captcha({ text: 'Nie jestem robotem' });
+    let embed = new Discord.MessageEmbed()
       .setImage(
-        "https://api.alexflipnote.dev/captcha?text=Nie%20jestem%20robotem"
+        url
       )
       .setFooter(
         "Powered by api.alexflipnote.dev | Protip: wpisz a?captcha <tekst> żeby wygenerować captchę ze swoim tekstem"
@@ -14,17 +15,11 @@ exports.run = async (client, message, args) => {
       .setTimestamp();
     message.channel.send(embed);
   } else {
-    let text_toSend =
-      "https://api.alexflipnote.dev/captcha?text=" + args.join(" ");
-    let embed = new Discord.RichEmbed()
-      .setImage(text_toSend.replace(/ /g, "%20"))
+    const url = client.afnote.image.captcha({ text: args.join(' ') });
+    let embed = new Discord.MessageEmbed()
+      .setImage(url)
       .setFooter("Powered by api.alexflipnote.dev")
       .setTimestamp();
     message.channel.send(embed);
-  }*/
-  const emb = new Discord.MessageEmbed()
-  .setTitle('Komenda chwilowo wyłączona || 🛑')
-  .setDescription('Komendy z kategorii \`Zdjęcia\` zostały chwilowo wyłączone przez deweloperów.\nPowód: Interfejs API uległ zmianie i potrzebuje klucza. Próbujemy go uzyskać jak najszybciej.')
-  .setColor('RED')
-  return message.reply(emb);
+  }
 };
