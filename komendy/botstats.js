@@ -18,7 +18,7 @@ exports.run = async(client, message, args) => {
     const d = dni - cc
 
     // do wysłania
-    let stats = new Discord.RichEmbed()
+    let stats = new Discord.MessageEmbed()
       .setTitle("Statystyki bota")
       .addField("Wersja AmpersandBota", `${config.wersja}`, true)
       .addField("Wersja discord.js", `${Discord.version}`, true)
