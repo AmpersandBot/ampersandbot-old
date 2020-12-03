@@ -7,7 +7,7 @@ exports.run = async (client, message, args) => {
   if (!db.fetch(`${message.author.id}.ampersandCoinsBank`)) await db.set(`${message.author.id}.ampersandCoinsBank`, 0);
   
   if (!ampersandCoinsBalance) {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle("Stan twojego konta")
       .addField(`Na koncie posiadasz`, `${db.get(`${message.author.id}.ampersandCoins`)} AmpersandCoins`, true)
       .addField(`W banku posiadasz`, `${db.get(`${message.author.id}.ampersandCoinsBank`)} AmpersandCoins`, true)
@@ -15,7 +15,7 @@ exports.run = async (client, message, args) => {
       .setColor("RANDOM");
     return message.channel.send(embed);
   } else {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle("Stan konta innej osoby")
       .setDescription(`Sprawdzasz stan konta osoby ${ampersandCoinsBalance}.`)
       .addField(`Na koncie posiada`, `${db.get(`${ampersandCoinsBalance.id}.ampersandCoins`)} AmpersandCoins`)
