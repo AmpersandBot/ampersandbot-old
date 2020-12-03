@@ -5,7 +5,7 @@ exports.run = async (client, oldChannel, channel, message) => {
   if (!db.fetch(`${channel.guild.id}.logsChannels`)) return;
   try {
     let logich = db.fetch(`${channel.guild.id}.logsChannels`);
-    let editedChannel = new Discord.RichEmbed()
+    let editedChannel = new Discord.MessageEmbed()
       .setTitle("Kanał został zedytowany")
       .addField("Stara nazwa kanału", `${oldChannel.name}`, true)
       .addField("Nowa nazwa kanału", `${channel.name}`, true)
