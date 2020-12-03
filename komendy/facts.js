@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 
 exports.run = async (client, message, args) => {
   // przykładowe użycie: a?facts <tekst>
-  let text = args.join(" ");
+  /*let text = args.join(" ");
   if (!text) {
     let embed = new Discord.RichEmbed()
       .setImage("https://api.alexflipnote.dev/facts?text=Fakty")
@@ -19,5 +19,10 @@ exports.run = async (client, message, args) => {
       .setFooter("Powered by api.alexflipnote.dev")
       .setTimestamp();
     message.channel.send(embed);
-  }
+  }*/
+  const emb = new Discord.MessageEmbed()
+  .setTitle('Komenda chwilowo wyłączona || 🛑')
+  .setDescription('Komendy z kategorii \`Zdjęcia\` zostały chwilowo wyłączone przez deweloperów.\nPowód: Interfejs API uległ zmianie i potrzebuje klucza. Próbujemy go uzyskać jak najszybciej.')
+  .setColor('RED')
+  return message.reply(emb);
 };
