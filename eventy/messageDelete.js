@@ -5,7 +5,7 @@ exports.run = async (client, message) => {
   if (!db.fetch(`${message.guild.id}.logi`)) return;
   try {
     let logich = db.fetch(`${message.guild.id}.logi`);
-      let removedMsg = new Discord.RichEmbed()
+      let removedMsg = new Discord.MessageEmbed()
       .setTitle("Usunięto wiadomość")
       .addField("💬 Treść wiadomości", `${message.content}`, true)
       .addField("👤 Autor wiadomości", `${message.author.username}`, true)
