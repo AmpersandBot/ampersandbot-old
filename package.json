@@ -6,7 +6,7 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "discord.js": "^11.6.4",
+    "discord.js": "^12.5.1",
     "jimp": "^0.13.0",
     "cowsay": "^1.4.0",
     "fs": "^0.0.2",
