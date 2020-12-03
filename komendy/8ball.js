@@ -27,14 +27,14 @@ exports.run = async (client, message, args) => {
 
   // instrukcje if, dalsza konfiguracja
   if (question.length < 1) {
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle(":warning: Wystąpił błąd")
       .setDescription(`Nie zadałeś pytania kuli 8.`)
       .setColor("#ff0000");
     return message.channel.send(embed);
   } else {
     if (!question.endsWith("?")) {
-      let embed = new Discord.RichEmbed()
+      let embed = new Discord.MessageEmbed()
       .setTitle(":warning: Wystąpił błąd")
       .setDescription("Pytania muszą kończyć się znakiem zapytania.")
       .setColor("#ff0000");
@@ -42,11 +42,11 @@ exports.run = async (client, message, args) => {
     } else {
     // odpowiedź bota
     let finalAnswer = answers[Math.floor(Math.random() * answers.length)];
-    let embed = new Discord.RichEmbed()
+    let embed = new Discord.MessageEmbed()
       .setTitle(":8ball: Odpowiedź kuli 8")
       .setDescription(finalAnswer)
       .setColor("RANDOM")
-      .setFooter(`AmpersandBot powered by ${config.autor}`);
+      .setFooter(`AmpersandBot`);
     return message.channel.send(embed);
   }
   }
