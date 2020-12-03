@@ -6,6 +6,7 @@ const db = require("quick.db");
 const fs = require("fs");
 const AlexFlipnote = require('alexflipnote.js');
 const wersja = require("./config.json");
+require('dotenv').config();
 
 // dashboard
 app.use(express.static("public"));
@@ -65,4 +66,4 @@ fs.readdir("./eventy/", (err, files) => {
   });
 });
 
-client.login(process.env.TOKEN);
+client.login(process.env.token);
