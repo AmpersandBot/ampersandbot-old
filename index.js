@@ -9,7 +9,7 @@ const wersja = require("./config.json");
 require('dotenv').config();
 
 // dashboard
-app.use(express.static("public"));
+app.use(express.static("views"));
 
 // https://expressjs.com/en/starter/basic-routing.html
 app.get("/", (request, response) => {
