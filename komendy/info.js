@@ -14,7 +14,7 @@ exports.run = async(client, message, args) => {
       )
       .addField(
         "Ważne linki",
-        "**Wesprzyj rozwój bota:** [kliknij tutaj](https://tipanddonation.com/SlaVistaPL)\n**Wsparcie AmpersandBota:** [kliknij tutaj](https://discord.gg/Sb4f9jq)"
+        "**Wesprzyj rozwój bota:** [kliknij tutaj](https://tipply.pl/u/SlaVistaPL)\n**Wsparcie AmpersandBota:** [kliknij tutaj](https://discord.gg/Sb4f9jq)"
       )
       .setColor("#000fff");
     message.channel.send(infoEmbed);
