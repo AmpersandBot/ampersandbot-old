@@ -10,9 +10,10 @@ exports.run = async (client, message, args) => {
     message.channel.send(errorEmbed);
   } else {
     const url = client.afnote.image.trash({ face: message.author.avatarURL({size: 512, format: 'png'}), trash: imgURL });
+    const att = new Discord.MessageAttachment(url);
     let embed = new Discord.MessageEmbed()
       .setImage(
-        url
+        att
       )
       .setFooter(`Powered by api.alexflipnote.dev`);
     message.channel.send(embed);
