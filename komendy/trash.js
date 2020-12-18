@@ -2,7 +2,6 @@ const Discord = require("discord.js");
 const fetch = require('node-fetch');
 
 exports.run = async (client, message, args) => {
-  let imgURL = args.join(" ");
   if (!imgURL) {
     let errorEmbed = new Discord.MessageEmbed()
       .setTitle(":trash: Wygląda na to, że kosz jest pusty")
@@ -10,7 +9,7 @@ exports.run = async (client, message, args) => {
       .setColor("#ff0000");
     message.channel.send(errorEmbed);
   } else {
-    const x = await fetch(`https://api.alexflipnote.dev/trash?face=${message.author.avatarURL({format: 'png'})}&trash=${imgURL}`, { 
+    const x = await fetch(`https://api.alexflipnote.dev/trash?face=${message.author.avatarURL({format: 'png'})}&trash=${args[0]}`, { 
       headers: { 
         'Authorization': process.env.alex_flipnote_token 
       }
