@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const fetch = require('node-fetch');
 
 exports.run = async (client, message, args) => {
-  if (!args[0]) {
+  /*if (!args[0]) {
     let errorEmbed = new Discord.MessageEmbed()
       .setTitle(":trash: Wygląda na to, że kosz jest pusty")
       .setDescription("Nie podałeś adresu URL obrazka.")
@@ -16,5 +16,10 @@ exports.run = async (client, message, args) => {
     });
     const buf = await x.buffer();
     message.channel.send(new Discord.MessageAttachment(buf, 'trash.png'));
-  }
+  }*/
+  const emb = new Discord.MessageEmbed()
+  .setTitle("❌ Błąd!")
+  .setDescription("Komenda `trash` została czasowo wyłączona. \nPowód: Problemy z API. Wymagane przepisanie komendy na nowszą wersję bota.")
+  .setColor("RED")
+  message.channel.send(emb);
 };
