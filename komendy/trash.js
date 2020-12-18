@@ -16,7 +16,7 @@ exports.run = async (client, message, args) => {
         }
     });
     const buff = await x.buffer();
-    const att = new MessageAttachment(x, 'trash.png');
+    const att = new Discord.MessageAttachment(x, 'trash.png');
     message.channel.send(att);
   }
 };
