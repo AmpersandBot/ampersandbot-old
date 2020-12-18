@@ -10,13 +10,12 @@ exports.run = async (client, message, args) => {
       .setColor("#ff0000");
     message.channel.send(errorEmbed);
   } else {
-    const x = await fetch(`https://api.alexflipnote.dev/trash?face=${message.author.avatarURL({format: 'png'})}&trash=${imgURL}`, {
-        headers: {
-          'Authorization': process.env.alex_flipnote_token 
-        }
+    const x = await fetch(`https://api.alexflipnote.dev/trash?face=${message.author.avatarURL({format: 'png'})}&trash=${imgURL}`, { 
+      headers: { 
+        'Authorization': process.env.alex_flipnote_token 
+      }
     });
-    const buff = await x.buffer();
-    const att = new Discord.MessageAttachment(buff, 'trash.png');
-    message.channel.send(att);
+    const buf = await x.buffer();
+    message.channel.send(new Discord.MessageAttachment(buf, 'trash.png'));
   }
 };
