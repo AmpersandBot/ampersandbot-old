@@ -1,4 +1,5 @@
 const Discord = require("discord.js");
+const fetch = require('node-fetch');
 
 exports.run = async (client, message, args) => {
   let imgURL = args.join(" ");
@@ -9,7 +10,13 @@ exports.run = async (client, message, args) => {
       .setColor("#ff0000");
     message.channel.send(errorEmbed);
   } else {
-    const url = await client.afnote.image.trash({ face: message.author.avatarURL({size: 512, format: 'png'}), trash: imgURL });
-    message.channel.send('** **', url);
+    const x = await fetch(`https://api.alexflipnote.dev/trash?face=${message.author.avatarURL({format: 'png'})}&trash=${imgURL}`, {
+        headers: {
+          'Authorization': process.env.alex_flipnote_token 
+        }
+    });
+    const buff = await x.buffer();
+    const att = new MessageAttachment(x, 'trash.png');
+    message.channel.send(att);
   }
 };
