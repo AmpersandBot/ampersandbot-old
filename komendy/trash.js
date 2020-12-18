@@ -10,6 +10,7 @@ exports.run = async (client, message, args) => {
     message.channel.send(errorEmbed);
   } else {
     const url = await client.afnote.image.trash({ face: message.author.avatarURL({size: 512, format: 'png'}), trash: imgURL });
-    message.channel.send({files: [Buffer.from(url)]});
+    const att = new Discord.MessageAttachment(url);
+    message.channel.send(att);
   }
 };
