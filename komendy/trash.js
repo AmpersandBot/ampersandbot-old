@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const fetch = require('node-fetch');
 
 exports.run = async (client, message, args) => {
-  if (!imgURL) {
+  if (!args[0]) {
     let errorEmbed = new Discord.MessageEmbed()
       .setTitle(":trash: Wygląda na to, że kosz jest pusty")
       .setDescription("Nie podałeś adresu URL obrazka.")
