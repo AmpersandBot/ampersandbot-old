@@ -3,8 +3,8 @@ let moment = require("moment");
 
 exports.run = async (client, message, args) => {
   let user =
-    client.users.find(x => x.id === args.join(" ")) ||
-    client.users.find(x => x.username === args.join(" ")) ||
+    client.users.cache.find(x => x.id === args.join(" ")) ||
+    client.users.cache.find(x => x.username === args.join(" ")) ||
     message.mentions.users.first() ||
     message.author;
   moment.locale("pl");
