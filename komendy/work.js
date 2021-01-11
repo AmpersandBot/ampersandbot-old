@@ -3,8 +3,8 @@ const db = require("quick.db");
 const talkedRecently = new Set();
 
 exports.run = async (client, message, args) => {
-  if (!db.fetch(`${message.author.id}.ampersandCoins`))
-    await db.set(`${message.author.id}.ampersandCoins`, 0);
+  if (!db.fetch(`${message.guild.id}.${message.author.id}.ampersandCoins`))
+    await db.set(`${message.guild.id}.${message.author.id}.ampersandCoins`, 0);
   let salary = Math.floor(Math.random() * 500) + 50;
   let workStrings = [
     `Pracujesz jako kasjer w Biedronce, zarabiasz ${salary}`,
@@ -26,7 +26,7 @@ exports.run = async (client, message, args) => {
       // Removes the user from the set after a minute
       talkedRecently.delete(message.author.id);
     }, 3600000);
-    db.add(`${message.author.id}.ampersandCoins`, salary);
+    db.add(`${message.guild.id}.${message.author.id}.ampersandCoins`, salary);
     let embed = new Discord.MessageEmbed()
       .setTitle("Praca")
       .setDescription(finalWorkString + " AmpersandCoins")

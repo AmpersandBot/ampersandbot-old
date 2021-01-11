@@ -2,8 +2,6 @@ const db = require("quick.db");
 const Discord = require("discord.js");
 
 exports.run = async (client, message, args) => {
-  // przykładowe użycie: a?purge <liczba wiadomosci do usunięcia>
-
   // konfiguracja komendy
   if (!message.member.hasPermission("MANAGE_MESSAGES")) {
     let errorEmbed = new Discord.MessageEmbed()
@@ -27,8 +25,7 @@ exports.run = async (client, message, args) => {
           .setColor("#ff0000");
         message.channel.send(errorEmbed);
       } else {
-        message.channel
-          .fetchMessages({ limit: messagesCount })
+        message.channel.messages.fetch({ limit: messagesCount })
           .then(messages => {
             message.channel.bulkDelete(messages);
             // dajemy znać użytkownikowi, że wiadomosci zostały pomyslnie usunięte

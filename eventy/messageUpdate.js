@@ -6,15 +6,17 @@ exports.run = async (client, message, newMessage) => {
   try {
     let logich = db.fetch(`${message.guild.id}.logi`);
     let editedMsg = new Discord.MessageEmbed()
-      .setTitle("Zedytowano wiadomość")
+      .setTitle(":pencil2: Zedytowano wiadomość")
       .addField("💬 Stara treść wiadomości", `${message.content}`, true)
       .addField("💬 Nowa treść wiadomości", `${newMessage.content}`, true)
-      .addField("👤 Autor wiadomości", `${message.author.username}`, true)
+      .addField("👤 Autor wiadomości", `${message.author.username} (ID: ${message.author.id})`, true)
       .addField("🎚️ Kanał", `${message.channel}`, true)
+      .addField(":link: Link do wiadomości", `[Kliknij tutaj](https://discord.com/channels/${message.guild.id}/${message.channel.id}/${message.id})`, true)
       .setColor("#ebb209")
       .setTimestamp()
       .setFooter("System logów w AmpersandBocie");
-    client.channels.get(`${logich}`).send(editedMsg);
+    if (message.content == newMessage.content) return;
+    client.channels.cache.get(`${logich}`).send(editedMsg);
   } catch (err) {
     return;
   }
