@@ -45,6 +45,13 @@ exports.run = (client, message, args) => {
         let testsAverage = tests / confirmed;
         let todayConfirmed = json.todayCases;
         let todayDeaths = json.todayDeaths;
+
+        let embedError = new Discord.MessageEmbed()
+        .setTitle("Wystąpił błąd!")
+        .setDescription(`\`${args[0]}\` nie jest prawidłową nazwą kraju, albo nie została zapisana w języku angielskim, albo po stronie API wystąpił nieoczekiwany błąd.`)
+        .setColor("RED");
+        
+        if (tests == undefined) return message.channel.send(embedError);
         let tekemb = new Discord.MessageEmbed()
           .setColor("RANDOM")
           .setTitle("Statystyki COVID-19 dla " + args[0] + ":")
