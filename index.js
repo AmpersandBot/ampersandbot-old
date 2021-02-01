@@ -12,16 +12,12 @@ require('dotenv').config();
 app.use(express.static("views"));
 
 // https://expressjs.com/en/starter/basic-routing.html
-app.get("*", (request, response) => {
-  response.sendFile(__dirname + "/views/index.html");
-});
-
 app.get("/invite", (request, response) => {
   response.redirect("https://discordapp.com/oauth2/authorize?client_id=645314415578841101&scope=bot&permissions=1174598")
 });
 
 app.get("*", (request, response) => {
-  response.sendFile(__dirname + "/views/error.html");
+  response.sendFile(__dirname + "/views/index.html");
 });
 
 // listen for requests :)
