@@ -12,16 +12,8 @@ require('dotenv').config();
 app.use(express.static("views"));
 
 // https://expressjs.com/en/starter/basic-routing.html
-app.get("/", (request, response) => {
+app.get("*", (request, response) => {
   response.sendFile(__dirname + "/views/index.html");
-});
-
-app.get("/functions", (request, response) => {
-  response.sendFile(__dirname + "/views/functions.html");
-});
-
-app.get("/premium", (request, response) => {
-  response.sendFile(__dirname + "/views/premium.html");
 });
 
 app.get("/invite", (request, response) => {
