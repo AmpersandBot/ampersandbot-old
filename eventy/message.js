@@ -21,6 +21,7 @@ exports.run = async (client, message) => {
     let commandfile = client.commands.get(cmd.slice(prefix.length));
     if (!commandfile) return;
     commandfile.run(client, message, args);
+    client.statcord.postCommand(cmd, message.author.id);
   }
 
   // filtr zaproszeń na serwery Discord
