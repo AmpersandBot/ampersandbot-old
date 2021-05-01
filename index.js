@@ -6,6 +6,7 @@ const db = require("quick.db");
 const fs = require("fs");
 const AlexFlipnote = require('alexflipnote.js');
 const wersja = require("./config.json");
+const statcord = require('statcord.js');
 require('dotenv').config();
 
 // dashboard
@@ -31,6 +32,10 @@ client.commands = new Discord.Collection();
 client.aliases = new Discord.Collection();
 client.events = new Discord.Collection();
 client.afnote = new AlexFlipnote(process.env.alex_flipnote_token);
+client.statcord = new statcord.Client({
+  client,
+  key: 'statcord.com-KxdLUjac2MIoZBjGDJVu'
+});
 
 fs.readdir("./komendy/", (err, files) => {
   if (err) return console.log(err);
