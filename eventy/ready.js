@@ -14,8 +14,9 @@ exports.run = (client, guild, members) => {
     `Wersja ${wersja}`,
     `Odwiedź naszą stronę: ampersandbot.pl`
   ];
-  setInterval(function() {
+  setInterval(() => {
     let status = statuses[Math.floor(Math.random() * statuses.length)];
     client.user.setActivity(status);
   }, 10000);
+  client.statcord.autopost();
 };
