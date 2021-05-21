@@ -1,7 +1,7 @@
 const Discord = require("discord.js");
 const express = require("express");
 const app = express();
-const client = new Discord.Client();
+const client = new Discord.Client({ ws: { intents: Discord.Intents.NON_PRIVILEGED + Discord.Intents.FLAGS.GUILD_MEMBERS } });
 const db = require("quick.db");
 const fs = require("fs");
 const AlexFlipnote = require('alexflipnote.js');
