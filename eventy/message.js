@@ -10,7 +10,7 @@ exports.run = async (client, message) => {
     let embed = new Discord.MessageEmbed()
       .setTitle("<:mentionicon:740883044629610546> Oznaczyłeś(-aś) mnie!")
       .setDescription(
-        `Mój prefix na tym serwerze to \`${prefix}\`. Mój domyślny prefix to \`a?\`.`
+        `Mój prefix na tym serwerze to \`${prefix}\`.`
       )
       .setColor("BLURPLE")
       .setFooter(`Wywołano przez ${message.author.tag}`)
