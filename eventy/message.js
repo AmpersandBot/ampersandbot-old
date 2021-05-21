@@ -4,6 +4,19 @@ const db = require("quick.db");
 exports.run = async (client, message) => {
   let prefix = db.fetch(`${message.guild.id}.prefix`);
   if (message.author.bot) return;
+  
+  const mentionMatch = new RegExp(`^<@!?${client.user.id}> ?$`);
+  if (message.content.match(mentionMatch)) {
+    let embed = new Discord.MessageEmbed()
+      .setTitle("<:mentionicon:740883044629610546> Oznaczyłeś(-aś) mnie!")
+      .setDescription(
+        `Mój prefix na tym serwerze to \`${prefix}\`.`
+      )
+      .setColor("BLURPLE")
+      .setFooter(`Wywołano przez ${message.author.tag}`)
+      .setTimestamp();
+    return message.channel.send(embed);
+  }
 
   if (message.content.startsWith(prefix)) {
     let globalbanembed = new Discord.MessageEmbed()
