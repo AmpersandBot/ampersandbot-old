@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const db = require("quick.db");
 
 exports.run = async (client, message) => {
-  let prefix = db.fetch(`${message.guild.id}.prefix`);
+  let prefix = db.fetch(`${message.guild.id}.prefix`) || 'a?';
   if (message.author.bot) return;
   
   const mentionMatch = new RegExp(`^<@!?${client.user.id}> ?$`);
@@ -10,7 +10,7 @@ exports.run = async (client, message) => {
     let embed = new Discord.MessageEmbed()
       .setTitle("<:mentionicon:740883044629610546> Oznaczyłeś(-aś) mnie!")
       .setDescription(
-        `Mój prefix na tym serwerze to \`${prefix}\`.`
+        `Mój prefix na tym serwerze to \`${prefix}\`. Mój domyślny prefix to \`a?\`.`
       )
       .setColor("BLURPLE")
       .setFooter(`Wywołano przez ${message.author.tag}`)
