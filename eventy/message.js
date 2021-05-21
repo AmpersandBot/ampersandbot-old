@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const db = require("quick.db");
 
 exports.run = async (client, message) => {
-  let prefix = db.fetch(`${message.guild.id}.prefix`) || 'a?';
+  let prefix = db.fetch(`${message.guild.id}.prefix`);
   if (message.author.bot) return;
   
   const mentionMatch = new RegExp(`^<@!?${client.user.id}> ?$`);
