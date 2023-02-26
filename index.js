@@ -1,30 +1,30 @@
 const Discord = require("discord.js");
-const express = require("express");
-const app = express();
+// const express = require("express");
+// const app = express();
 const client = new Discord.Client({ ws: { intents: Discord.Intents.NON_PRIVILEGED + Discord.Intents.FLAGS.GUILD_MEMBERS } });
 const db = require("quick.db");
 const fs = require("fs");
 const AlexFlipnote = require('alexflipnote.js');
 const wersja = require("./config.json");
-const statcord = require('statcord.js');
+// const statcord = require('statcord.js');
 require('dotenv').config();
 
 // dashboard
-app.use(express.static("views"));
+// app.use(express.static("views"));
 
-// https://expressjs.com/en/starter/basic-routing.html
-app.get("/invite", (request, response) => {
-  response.redirect("https://discordapp.com/oauth2/authorize?client_id=645314415578841101&scope=bot&permissions=1174598")
-});
+// // https://expressjs.com/en/starter/basic-routing.html
+// app.get("/invite", (request, response) => {
+//   response.redirect("https://discordapp.com/oauth2/authorize?client_id=645314415578841101&scope=bot&permissions=1174598")
+// });
 
-app.get("*", (request, response) => {
-  response.sendFile(__dirname + "/views/index.html");
-});
+// app.get("*", (request, response) => {
+//   response.sendFile(__dirname + "/views/index.html");
+// });
 
 // listen for requests :)
-const listener = app.listen(process.env.PORT, () => {
-  console.log("Your app is listening on port " + listener.address().port);
-});
+// const listener = app.listen(process.env.PORT, () => {
+//   console.log("Your app is listening on port " + listener.address().port);
+// });
 
 
 // handler komend
@@ -32,10 +32,10 @@ client.commands = new Discord.Collection();
 client.aliases = new Discord.Collection();
 client.events = new Discord.Collection();
 client.afnote = new AlexFlipnote(process.env.alex_flipnote_token);
-client.statcord = new statcord.Client({
-  client,
-  key: 'statcord.com-KxdLUjac2MIoZBjGDJVu'
-});
+// client.statcord = new statcord.Client({
+//   client,
+//   key: 'statcord.com-KxdLUjac2MIoZBjGDJVu'
+// });
 
 fs.readdir("./komendy/", (err, files) => {
   if (err) return console.log(err);
