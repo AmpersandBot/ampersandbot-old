@@ -9,7 +9,7 @@ let statuses = [
 ];
 exports.run = (client, guild, members) => {
   client.guilds.cache.forEach(async g => {
-    if (!db.fetch(`${g.id}.prefix`)) await db.set(`${g.id}.prefix`, "a?");
+    if (!db.get(`${g.id}.prefix`)) await db.set(`${g.id}.prefix`, "a?");
   });
   statuses.push(`na ${client.guilds.cache.size} serwerach`, `w której obsługuję ${client.users.cache.size} użytkowników`);
   console.log("Online!");
