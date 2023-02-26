@@ -4,7 +4,7 @@ const db = require("../db");
 exports.run = async (client, message, args) => {
   let wUser = message.guild.member(message.mentions.users.first().id);
   if (!args[0]) return message.channel.send("Brakuje jednego z argumentów do prawidłowego wywołania komendy - argumentem tym jest `<@zaczepka>`.");
-  if (!db.fetch(`${wUser}.warns`)) await db.set(`${wUser}.warns`, 0);
+  if (!db.get(`${wUser}.warns`)) await db.set(`${wUser}.warns`, 0);
   let reason = args.join(" ").slice(22);
   if (!message.member.hasPermission("KICK_MEMBERS")) {
     let errorEmbed = new Discord.MessageEmbed()

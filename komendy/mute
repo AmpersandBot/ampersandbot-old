@@ -2,7 +2,7 @@ const Discord = require("discord.js")
 const db = require("../db") // jak coś zrobimy konfigurowalną rolę dla wyciszonych
 
 exports.run =  (client, message, args) => {
-  let mutedRole = message.guild.roles.find(x => x.name === db.fetch(`${message.guild.id}.mutedRole`));
+  let mutedRole = message.guild.roles.find(x => x.name === db.get(`${message.guild.id}.mutedRole`));
   if (!mutedRole) {
     let embed = new Discord.MessageEmbed()
     .setTitle("Wystąpił błąd")

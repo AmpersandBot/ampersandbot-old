@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const db = require("../db");
 
 exports.run = async (client, message, args) => {
-  const prefix = db.fetch(`${message.guild.id}.prefix`);
+  const prefix = db.get(`${message.guild.id}.prefix`);
   if (!args[0]) {
     let helpMain = new Discord.MessageEmbed()
       .setTitle("Pomoc AmpersandBota")

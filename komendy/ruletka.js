@@ -4,7 +4,7 @@ const talkedRecently = new Set();
 
 exports.run = async(client, message, args) => {
   // jeżeli użytkownik uruchamia po raz pierwszy komendę
-  if (!db.fetch(`${message.author.id}.ampersandCoins`)) await db.set(`${message.author.id}.ampersandCoins`, 0);
+  if (!db.get(`${message.author.id}.ampersandCoins`)) await db.set(`${message.author.id}.ampersandCoins`, 0);
   
   // zdefiniowanie zmiennej do stawki, wygranej, balansu konta oraz losowej szansy wygranej
   let bet = args[0];

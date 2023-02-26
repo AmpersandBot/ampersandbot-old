@@ -3,8 +3,8 @@ const db = require("../db");
 
 exports.run = async (client, message, args) => {
   let ampersandCoinsBalance = message.mentions.users.first();
-  if (!db.fetch(`${message.guild.id}.${message.author.id}.ampersandCoins`)) await db.set(`${message.guild.id}.${message.author.id}.ampersandCoins`, 0);
-  if (!db.fetch(`${message.guild.id}.${message.author.id}.ampersandCoinsBank`)) await db.set(`${message.guild.id}.${message.author.id}.ampersandCoinsBank`, 0);
+  if (!db.get(`${message.guild.id}.${message.author.id}.ampersandCoins`)) await db.set(`${message.guild.id}.${message.author.id}.ampersandCoins`, 0);
+  if (!db.get(`${message.guild.id}.${message.author.id}.ampersandCoinsBank`)) await db.set(`${message.guild.id}.${message.author.id}.ampersandCoinsBank`, 0);
   
   if (!ampersandCoinsBalance) {
     let embed = new Discord.MessageEmbed()

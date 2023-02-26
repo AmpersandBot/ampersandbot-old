@@ -3,7 +3,7 @@ const db = require("../db");
 const talkedRecently = new Set();
 
 exports.run = async (client, message, args) => {
-  if (!db.fetch(`${message.guild.id}.${message.author.id}.ampersandCoins`))
+  if (!db.get(`${message.guild.id}.${message.author.id}.ampersandCoins`))
     await db.set(`${message.guild.id}.${message.author.id}.ampersandCoins`, 0);
   let salary = Math.floor(Math.random() * 500) + 50;
   let workStrings = [

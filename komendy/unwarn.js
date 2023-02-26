@@ -4,8 +4,8 @@ const db = require("../db");
 exports.run = async(client, message, args) => {
     let wUser = message.guild.member(message.mentions.users.first().id);
     let reason = args.join(" ").slice(22);
-    if (!db.fetch(`${wUser}.warns`)) await db.set(`${wUser}.warns`, 0);
-    if (db.fetch(`${wUser}.warns`) < 1) return message.channel.send("Nie możesz usunąć ostrzeżenia osobie, która ich nie ma.");
+    if (!db.get(`${wUser}.warns`)) await db.set(`${wUser}.warns`, 0);
+    if (db.get(`${wUser}.warns`) < 1) return message.channel.send("Nie możesz usunąć ostrzeżenia osobie, która ich nie ma.");
     
     if (!message.member.hasPermission("KICK_MEMBERS")) return message.channel.send("Nie posiadasz wymaganych permisji do wywołania komendy.");
 
