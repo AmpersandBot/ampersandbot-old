@@ -1,5 +1,5 @@
 const Discord = require("discord.js")
-const db = require("quick.db") // jak coś zrobimy konfigurowalną rolę dla wyciszonych
+const db = require("../db") // jak coś zrobimy konfigurowalną rolę dla wyciszonych
 
 exports.run =  (client, message, args) => {
   let mutedRole = message.guild.roles.find(x => x.name === db.fetch(`${message.guild.id}.mutedRole`));

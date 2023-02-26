@@ -1,4 +1,4 @@
-let db = require("quick.db");
+let db = require("../db");
 let { wersja } = require("../config.json");
 let statuses = [
     `Domyślny prefix to a? - skonfiguruj swój własny prefix komendą a?setprefix`,

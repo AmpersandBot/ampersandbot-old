@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const db = require("quick.db");
+const db = require("../db");
 
 exports.run = async(client, message, args) => {
   if (!db.fetch(`${message.guild.id}.${message.author.id}.ampersandCoins`)) await db.set(`${message.guild.id}.${message.author.id}.ampersandCoins`, 0);

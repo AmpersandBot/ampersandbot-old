@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const db = require("quick.db");
+const db = require("../db");
 
 exports.run = async (client, message) => {
   if (!db.fetch(`${message.guild.id}.logi`)) return;

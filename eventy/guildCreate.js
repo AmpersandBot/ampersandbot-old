@@ -1,4 +1,4 @@
-let db = require("quick.db");
+let db = require("../db");
 exports.run = async (client, guild) => {
   if (!db.fetch(`${guild.id}.prefix`)) await db.set(`${guild.id}.prefix`, "a?");
 }

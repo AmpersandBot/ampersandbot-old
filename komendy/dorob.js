@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const db = require("quick.db");
+const db = require("../db");
 const talkedRecently = new Set();
 
 exports.run = async (client, message, args) => {

@@ -1,4 +1,4 @@
-const db = require("quick.db");
+const db = require("../db");
 const Discord = require("discord.js");
 
 exports.run = async (client, message, args) => {

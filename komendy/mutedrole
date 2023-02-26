@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const db = require("quick.db"); // do konfiguracji
+const db = require("../db"); // do konfiguracji
 
 exports.run = async (client, message, args) => {
   if (!message.member.hasPermission == "MANAGE_CHANNELS") {

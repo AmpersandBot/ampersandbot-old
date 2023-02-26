@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const db = require("quick.db");
+const db = require("../db");
 
 exports.run = async (client, message, args) => {
   let wUser = message.guild.member(message.mentions.users.first().id);
