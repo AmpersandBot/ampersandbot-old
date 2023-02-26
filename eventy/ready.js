@@ -16,5 +16,5 @@ exports.run = (client, guild, members) => {
   setInterval(() => {
     client.user.setActivity(statuses[Math.floor(Math.random() * statuses.length)]);
   }, 10000);
-  client.statcord.autopost();
+  //client.statcord.autopost();
 };
