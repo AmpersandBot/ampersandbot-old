@@ -2,9 +2,9 @@ const Discord = require("discord.js");
 const db = require("../db");
 
 exports.run = async (client, message) => {
-  if (!db.fetch(`${message.guild.id}.logi`)) return;
+  if (!db.get(`${message.guild.id}.logi`)) return;
   try {
-    let logich = db.fetch(`${message.guild.id}.logi`);
+    let logich = db.get(`${message.guild.id}.logi`);
       let removedMsg = new Discord.MessageEmbed()
       .setTitle(":x: Usunięto wiadomość")
       .addField("💬 Treść wiadomości", `${message.content}`, true)

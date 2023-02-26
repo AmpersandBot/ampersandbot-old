@@ -4,10 +4,10 @@ const moment = require("moment");
 
 exports.run = (client, member, channel, message, guild) => {
   /*
-  let spr = db.fetch(member.guild.id + ".weonoff");
-  let sprch = db.fetch(member.guild.id + ".wech");
-  let sprmsg = db.fetch(member.guild.id + ".wemsg");
-  let role = db.fetch(member.guild.id + ".roleGiven");
+  let spr = db.get(member.guild.id + ".weonoff");
+  let sprch = db.get(member.guild.id + ".wech");
+  let sprmsg = db.get(member.guild.id + ".wemsg");
+  let role = db.get(member.guild.id + ".roleGiven");
   let created = moment(member.user.createdAt).format("LLLL");
 
   if (spr !== "off") {

@@ -6,9 +6,9 @@ exports.run = (client, member, channel, message, guild) => {
   /*
   
   try {
-    let spr = db.fetch(member.guild.id + ".wyonoff");
-    let sprch = db.fetch(member.guild.id + ".wych");
-    let sprmsg = db.fetch(member.guild.id + ".wymsg");
+    let spr = db.get(member.guild.id + ".wyonoff");
+    let sprch = db.get(member.guild.id + ".wych");
+    let sprmsg = db.get(member.guild.id + ".wymsg");
     let created = moment(member.user.createdAt).format("LLLL")
 
     if (spr !== "off") {

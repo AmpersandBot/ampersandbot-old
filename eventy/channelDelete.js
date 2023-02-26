@@ -10,9 +10,9 @@ const types = {
   store: "Kanał sklepu"
 };
 exports.run = async (client, channel, message) => {
-  if (!db.fetch(`${channel.guild.id}.logsChannels`)) return;
+  if (!db.get(`${channel.guild.id}.logsChannels`)) return;
   try {
-    let logich = db.fetch(`${channel.guild.id}.logsChannels`);
+    let logich = db.get(`${channel.guild.id}.logsChannels`);
     let removedCh = new Discord.MessageEmbed()
       .setTitle("Usunięto kanał")
       .addField("Nazwa kanału", `${channel.name}`, true)

@@ -2,9 +2,9 @@ const Discord = require("discord.js");
 const db = require("../db");
 
 exports.run = async (client, oldChannel, channel, message) => {
-  if (!db.fetch(`${channel.guild.id}.logsChannels`)) return;
+  if (!db.get(`${channel.guild.id}.logsChannels`)) return;
   try {
-    let logich = db.fetch(`${channel.guild.id}.logsChannels`);
+    let logich = db.get(`${channel.guild.id}.logsChannels`);
     let editedChannel = new Discord.MessageEmbed()
       .setTitle("Kanał został zedytowany")
       .addField("Stara nazwa kanału", `${oldChannel.name}`, true)

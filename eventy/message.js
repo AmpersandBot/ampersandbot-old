@@ -2,7 +2,7 @@ const Discord = require("discord.js");
 const db = require("../db");
 
 exports.run = async (client, message) => {
-  let prefix = db.fetch(`${message.guild.id}.prefix`);
+  let prefix = db.get(`${message.guild.id}.prefix`);
   if (message.author.bot) return;
   
   const mentionMatch = new RegExp(`^<@!?${client.user.id}> ?$`);
@@ -39,7 +39,7 @@ exports.run = async (client, message) => {
 
   // filtr zaproszeń na serwery Discord
   if (message.content.includes("https://discord.gg/")) {
-    if (!db.fetch(`${message.guild.id}.antyreklama.isEnabled`) || db.fetch(`${message.guild.id}.antyreklama.isEnabled`) == "disabled") return;
+    if (!db.get(`${message.guild.id}.antyreklama.isEnabled`) || db.get(`${message.guild.id}.antyreklama.isEnabled`) == "disabled") return;
     if (message.channel.id == db.get(`${message.guild.id}.exceptionChannels`)) return;
     
     message.delete();

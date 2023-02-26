@@ -2,9 +2,9 @@ const Discord = require("discord.js");
 const db = require("../db");
 
 exports.run = async (client, message, newMessage) => {
-   if (!db.fetch(`${message.guild.id}.logi`) || newMessage.embeds.length !== 0) return;
+   if (!db.get(`${message.guild.id}.logi`) || newMessage.embeds.length !== 0) return;
   try {
-    let logich = db.fetch(`${message.guild.id}.logi`);
+    let logich = db.get(`${message.guild.id}.logi`);
     let editedMsg = new Discord.MessageEmbed()
       .setTitle(":pencil2: Zedytowano wiadomość")
       .addField("💬 Stara treść wiadomości", `${message.content}`, true)
